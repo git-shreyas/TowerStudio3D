@@ -1,0 +1,7 @@
+c0 d0 0.0: n_w at lam 4/6/7.2 = 123.9 / 124.0 / 124.1 kN (stick n0 127.3; FE at peak 125.0); Ng 34.1
+c1 d0 0.5: n_w at lam 4/6/7.2 = 130.8 / 128.7 / 128.0 kN (stick n0 127.3; FE at peak 128.6); Ng 34.1
+c2 d0 1.0: n_w at lam 4/6/7.2 = 133.1 / 132.6 / 131.6 kN (stick n0 127.3; FE at peak 132.0); Ng 34.1
+c3 d0 1.5: n_w at lam 4/6/7.2 = 133.4 / 133.3 / 133.2 kN (stick n0 127.3; FE at peak 133.6); Ng 34.1
+c4 d0 2.0: n_w at lam 4/6/7.2 = 133.5 / 133.4 / 133.4 kN (stick n0 127.3; FE at peak -); Ng 34.1
+c5 d0 2.5: n_w at lam 4/6/7.2 = 133.6 / 133.5 / 133.5 kN (stick n0 127.3; FE at peak -); Ng 34.1
+c6 d0 3.0: n_w at lam 4/6/7.2 = 133.6 / 133.6 / 133.6 kN (stick n0 127.3; FE at peak -); Ng 34.1

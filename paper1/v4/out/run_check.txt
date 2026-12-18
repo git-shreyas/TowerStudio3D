@@ -1,0 +1,14 @@
+both c0 (d0 0.0 mm): lam_ref 7.588 lam_u 7.779 share loss -2.52% (FE 1.7) | lee diag |N|/lam 18.8 kN (FE 18.9) | max it 7 relres 4e-08
+both c1 (d0 0.5 mm): lam_ref 7.588 lam_u 7.554 share loss 0.44% (FE 4.4) | lee diag |N|/lam 12.7 kN (FE 12.7) | max it 22 relres 4e-08
+both c2 (d0 1.0 mm): lam_ref 7.588 lam_u 7.342 share loss 3.24% (FE 6.9) | lee diag |N|/lam 6.5 kN (FE 6.4) | max it 21 relres 4e-08
+both c3 (d0 1.5 mm): lam_ref 7.588 lam_u 7.252 share loss 4.42% (FE 8.0) | lee diag |N|/lam 3.7 kN (FE 3.7) | max it 21 relres 4e-08
+both c4 (d0 2.0 mm): lam_ref 7.588 lam_u 7.239 share loss 4.59% (FE -) | lee diag |N|/lam 3.4 kN (FE -) | max it 21 relres 4e-08
+both c5 (d0 2.5 mm): lam_ref 7.588 lam_u 7.233 share loss 4.67% (FE -) | lee diag |N|/lam 3.3 kN (FE -) | max it 21 relres 4e-08
+both c6 (d0 3.0 mm): lam_ref 7.588 lam_u 7.230 share loss 4.72% (FE -) | lee diag |N|/lam 3.3 kN (FE -) | max it 21 relres 4e-08
+one c0 (d0 0.0 mm): lam_ref 7.712 lam_u 7.845 share loss -1.73% (FE -) | lee diag |N|/lam 20.6 kN (FE -) | max it 7 relres 4e-08
+one c1 (d0 0.5 mm): lam_ref 7.712 lam_u 7.720 share loss -0.10% (FE -) | lee diag |N|/lam 17.3 kN (FE -) | max it 21 relres 5e-08
+one c2 (d0 1.0 mm): lam_ref 7.712 lam_u 7.598 share loss 1.47% (FE -) | lee diag |N|/lam 13.9 kN (FE -) | max it 20 relres 5e-08
+one c3 (d0 1.5 mm): lam_ref 7.712 lam_u 7.480 share loss 3.00% (FE -) | lee diag |N|/lam 10.6 kN (FE -) | max it 20 relres 5e-08
+one c4 (d0 2.0 mm): lam_ref 7.712 lam_u 7.379 share loss 4.32% (FE -) | lee diag |N|/lam 7.7 kN (FE -) | max it 20 relres 5e-08
+one c5 (d0 2.5 mm): lam_ref 7.712 lam_u 7.324 share loss 5.03% (FE -) | lee diag |N|/lam 6.1 kN (FE -) | max it 20 relres 5e-08
+one c6 (d0 3.0 mm): lam_ref 7.712 lam_u 7.302 share loss 5.32% (FE -) | lee diag |N|/lam 5.5 kN (FE -) | max it 20 relres 5e-08

@@ -1,0 +1,3 @@
+both: at lam 2.0 N48 17.6 kN, N15 167.2 kN | operator: bar 48 reaches 33.4 kN at nan, bar 15 reaches 176.5 kN at 2.125 -> predicted lam_u nan, governing bar 15 (FE 2.112, bar 15)
+one: at lam 2.0 N48 25.7 kN, N15 155.9 kN | operator: bar 48 reaches 33.4 kN at 2.388, bar 15 reaches 175.3 kN at 2.303 -> predicted lam_u 2.303, governing bar 15 (FE 2.338, bar 15)
+stick model per unit lam: N48 20.2, N15 66.4 kN; gravity N48 -3.6 N15 12.7

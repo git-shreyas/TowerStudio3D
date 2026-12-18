@@ -1,0 +1,26 @@
+case 20: 8 leg-joint connectors, z = 0.148 mm, chi = 0.9950
+case 21: 8 leg-joint connectors, z = 0.528 mm, chi = 0.9870
+case 13: 8 leg-joint connectors, z = 0.865 mm, chi = 0.9810
+case 22: 8 leg-joint connectors, z = 1.066 mm, chi = 0.9760
+case 14: 5 leg-joint connectors, z = 1.086 mm, chi = 0.9920
+case 23: 8 leg-joint connectors, z = 0.834 mm, chi = 0.9810
+case 24: 8 leg-joint connectors, z = 0.754 mm, chi = 0.9810
+case 19: 8 leg-joint connectors, z = 0.873 mm, chi = 0.9738
+fit: rms error in chi 0.0039
+LOO case 20: chi pred 0.9963 (FE 0.9950); lam_u pred 7.751 (FE 7.702, +0.64%)
+LOO case 21: chi pred 0.9838 (FE 0.9870); lam_u pred 7.426 (FE 7.414, +0.16%)
+LOO case 13: chi pred 0.9812 (FE 0.9810); lam_u pred 7.194 (FE 7.177, +0.23%)
+LOO case 22: chi pred 0.9900 (FE 0.9760); lam_u pred 7.181 (FE 7.055, +1.79%)
+LOO case 14: chi pred 0.9760 (FE 0.9920); lam_u pred 7.406 (FE 7.518, -1.49%)
+LOO case 23: chi pred 0.9812 (FE 0.9810); lam_u pred 7.204 (FE 7.186, +0.25%)
+LOO case 24: chi pred 0.9818 (FE 0.9810); lam_u pred 7.240 (FE 7.214, +0.36%)
+LOO case 19: chi pred 0.9967 (FE 0.9738); lam_u pred 7.557 (FE 7.355, +2.74%)
+LOO collapse-factor error: mean |e| 0.96%, max |e| 2.74%
+operator only case 20: lam 7.781 (FE 7.702)
+operator only case 21: lam 7.556 (FE 7.414)
+operator only case 13: lam 7.344 (FE 7.177)
+operator only case 22: lam 7.254 (FE 7.055)
+operator only case 14: lam 7.600 (FE 7.518)
+operator only case 23: lam 7.353 (FE 7.186)
+operator only case 24: lam 7.381 (FE 7.214)
+operator only case 19: lam 7.583 (FE 7.355)
