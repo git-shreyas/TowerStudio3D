@@ -1,0 +1,2 @@
+present tower under IS 802 (Vd 31.2 m/s): bare steel 8149.8 kg; largest strength utilisation 0.313 (legs 0.243, horizontals 0.204, diagonals 0.313, arms 0.166), bolts 0.264, largest utilisation incl. slenderness 0.966
+IS 802 sizing of the same geometry: bare steel 4206.9 kg, 3 cycles, converged 1, umax 0.989

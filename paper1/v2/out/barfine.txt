@@ -1,0 +1,33 @@
+case 26: 301 steps, max lam 7.4935 at step 251, apex 575 mm; 
+   cap: bar 106 (L65x6, grp 3) between lam 4.0905 and 4.1423
+   cap: bar 109 (L65x6, grp 3) between lam 4.0905 and 4.1423
+   cap: bar  48 (L60x5, grp 2) between lam 5.2578 and 5.3084
+   cap: bar   2 (L130x12, grp 1) between lam 6.1017 and 6.1413
+   cap: bar   3 (L130x12, grp 1) between lam 6.1017 and 6.1413
+   cap: bar   6 (L130x12, grp 1) between lam 6.4829 and 6.5068
+   cap: bar   7 (L130x12, grp 1) between lam 6.4829 and 6.5068
+   cap: bar  67 (L120x10, grp 3) between lam 6.8790 and 6.8994
+   cap: bar  68 (L120x10, grp 3) between lam 6.8790 and 6.8994
+   cap: bar  75 (L100x10, grp 3) between lam 7.2013 and 7.2119
+   cap: bar  76 (L100x10, grp 3) between lam 7.2013 and 7.2119
+   cap: bar  10 (L130x12, grp 1) between lam 7.2648 and 7.2733
+   cap: bar  11 (L130x12, grp 1) between lam 7.2648 and 7.2733
+   cap: bar  99 (L80x8, grp 3) between lam 7.4241 and 7.4320
+   cap: bar 100 (L80x8, grp 3) between lam 7.4241 and 7.4320
+   cap: bar  66 (L120x10, grp 3) between lam 7.4796 and 7.4868
+   cap: bar  69 (L120x10, grp 3) between lam 7.4796 and 7.4868
+case 16: 314 steps, max lam 7.4846 at step 272, apex 596 mm; 
+   cap: bar 106 (L65x6, grp 3) between lam 4.0880 and 4.1376
+   cap: bar 109 (L65x6, grp 3) between lam 4.0880 and 4.1376
+   cap: bar   2 (L130x12, grp 1) between lam 5.7891 and 5.8313
+   cap: bar   3 (L130x12, grp 1) between lam 5.7891 and 5.8313
+   cap: bar   6 (L130x12, grp 1) between lam 6.1717 and 6.1926
+   cap: bar   7 (L130x12, grp 1) between lam 6.1717 and 6.1926
+   cap: bar  10 (L130x12, grp 1) between lam 6.9027 and 6.9184
+   cap: bar  11 (L130x12, grp 1) between lam 6.9027 and 6.9184
+   cap: bar  67 (L120x10, grp 3) between lam 6.9184 and 6.9288
+   cap: bar  68 (L120x10, grp 3) between lam 6.9184 and 6.9288
+   cap: bar  75 (L100x10, grp 3) between lam 7.2297 and 7.2374
+   cap: bar  76 (L100x10, grp 3) between lam 7.2297 and 7.2374
+   cap: bar  66 (L120x10, grp 3) between lam 7.4720 and 7.4781
+   cap: bar  69 (L120x10, grp 3) between lam 7.4811 and 7.4822

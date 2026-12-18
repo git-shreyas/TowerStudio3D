@@ -1,0 +1,84 @@
+A. Diagonal forces by face at the collapse peak, kN per unit lambda (mean of the X diagonals of the face)
+case  lam_u  | panel: leeward-face  windward-face  parallel-faces(|N|) ...
+ 1  7.877 | p1  -22.6  +21.1   8.7 | p2  -15.2  +14.3   8.5 | p3  -14.5  +14.8   8.3 | p4  -18.2   +9.3   9.2 | p5  -16.6  +13.5  10.8 | p6  -11.1  +10.0  22.1 | p7   -4.2   +3.9  10.6 | p8   -1.3   +1.3   7.7 |
+20  7.702 | p1  -18.9  +17.5   8.7 | p2  -12.8  +12.2   8.5 | p3  -12.7  +12.1   8.3 | p4  -16.0  +15.2   9.1 | p5  -15.2  +15.2  10.9 | p6  -10.1   +9.0  22.1 | p7   -3.9   +3.6  10.6 | p8   -1.2   +1.2   7.6 |
+14  7.518 | p1  -14.0  +12.5   8.7 | p2   -8.1   +7.4   8.5 | p3   -8.4   +7.6   8.3 | p4  -11.9  +11.0   9.1 | p5  -11.9  +11.9  10.9 | p6   -6.3   +5.9  22.1 | p7   -2.1   +1.9  10.6 | p8   -1.1   +1.2   7.5 |
+21  7.414 | p1  -12.7  +11.3   8.7 | p2   -7.3   +6.6   8.5 | p3   -7.6   +7.0   8.3 | p4  -11.1  +10.1   9.1 | p5  -10.8  +11.5  10.9 | p6   -5.9   +5.1  22.1 | p7   -1.4   +1.3  10.5 | p8   -0.9   +0.9   7.6 |
+13  7.177 | p1   -6.4   +5.2   8.7 | p2   -3.2   +3.1   8.5 | p3   -3.5   +3.3   8.2 | p4   -6.0   +5.2   9.1 | p5   -7.8   +7.8  10.8 | p6   -4.0   +3.6  22.1 | p7   -1.9   +1.7  10.5 | p8   -0.9   +1.0   7.6 |
+22  7.055 | p1   -3.7   +3.5   8.7 | p2   -2.7   +2.7   8.5 | p3   -2.9   +2.9   8.2 | p4   -3.8   +3.7   9.1 | p5   -5.5   +5.5  10.8 | p6   -3.6   +3.4  22.1 | p7   -1.9   +1.7  10.5 | p8   -0.9   +1.0   7.5 |
+23  7.186 | p1   -6.7   +5.6   8.7 | p2   -4.1   +4.0   8.5 | p3   -4.3   +4.2   8.2 | p4   -6.4   +5.7   9.1 | p5   -8.0   +7.6  10.8 | p6   -4.6   +4.3  22.1 | p7   -2.8   +2.6  10.6 | p8   -1.0   +1.0   7.6 |
+24  7.214 | p1   -7.7   +7.1   8.7 | p2   -6.0   +5.9   8.5 | p3   -6.2   +6.1   8.3 | p4   -7.5   +7.2   9.1 | p5   -8.5   +8.3  10.8 | p6   -6.3   +6.2  22.1 | p7   -3.2   +2.8  10.5 | p8   -1.0   +1.0   7.6 |
+19  7.355 | p1   -6.5   +5.4   8.7 | p2   -3.3   +3.0   8.5 | p3   -3.6   +3.3   8.2 | p4   -6.2   +5.4   9.1 | p5   -8.1   +8.0  10.8 | p6   -4.1   +3.6  22.1 | p7   -1.8   +1.7  10.5 | p8   -0.9   +1.0   7.6 |
+ 5  8.129 | p1  -22.6  +21.2   8.7 | p2  -15.4  +14.4   8.5 | p3  -14.7  +15.1   8.3 | p4  -18.5   +8.0   9.2 | p5  -17.2  +13.0  10.8 | p6  -11.2  +10.0  22.2 | p7   -4.2   +4.0  10.6 | p8   -1.3   +1.3   7.6 |
+11  5.088 | p1  -23.4  +20.6   8.7 | p2  -14.6  +14.1   8.5 | p3  -16.8  +13.4   8.2 | p4  -17.8  +16.5   9.2 | p5  -16.5  +16.2  10.9 | p6  -11.6  +10.1  22.1 | p7   -4.3   +3.7  10.6 | p8   -1.4   +1.3   7.7 |
+25  4.707 | p1   -4.1   +3.8   8.7 | p2   -3.5   +3.0   8.4 | p3   -2.9   +3.2   8.4 | p4   -5.5   +4.1   9.0 | p5   -5.1   +5.9  10.9 | p6   -4.5   +3.8  22.2 | p7   -2.4   +2.0  10.6 | p8   -1.0   +1.0   7.6 |
+12  5.743 | p1  -22.8  +20.8   9.7 | p2  -15.5  +14.3   9.5 | p3  -14.8  +13.7  10.5 | p4  -19.3  +17.7  14.2 | p5  -13.0  +15.1  26.7 | p6  -12.3   +9.2  21.8 | p7   -3.9   +4.2  10.5 | p8   -1.4   +1.3   7.6 |
+15  5.542 | p1   -6.4   +6.5   8.7 | p2   -3.7   +4.9   8.5 | p3   -4.8   +5.9   9.2 | p4   -8.8  +10.2  14.0 | p5  -13.7  +12.7  26.2 | p6   -2.8   +7.7  21.4 | p7   -1.0   +1.4  10.4 | p8   -1.0   +0.9   7.5 |
+panel-1 face diagonals: length 6.893 m, angle to the horizontal 35.47 deg
+
+B. Leeward base leg vs leeward-face panel-1 diagonal
+case  1: leg piece 3 (L130x12, L 2.164 m) N/lam -126.9 kN; leeward diag N/lam -22.6, vertical comp -13.1
+case 20: leg piece 3 (L130x12, L 2.164 m) N/lam -129.2 kN; leeward diag N/lam -18.9, vertical comp -10.9
+case 14: leg piece 3 (L130x12, L 2.164 m) N/lam -132.0 kN; leeward diag N/lam -14.0, vertical comp -8.1
+case 21: leg piece 3 (L130x12, L 2.164 m) N/lam -133.1 kN; leeward diag N/lam -12.7, vertical comp -7.4
+case 13: leg piece 3 (L130x12, L 2.164 m) N/lam -136.7 kN; leeward diag N/lam -6.4, vertical comp -3.7
+case 22: leg piece 3 (L130x12, L 2.164 m) N/lam -138.4 kN; leeward diag N/lam -3.7, vertical comp -2.1
+
+C. Bolt-group forces at the collapse peak (2 x M16 6.8: design shear 75.4 kN, unfactored 94.2, bearing 150.5)
+case  1 lam_u 7.877: max 237.7 kN (30.2 per lam) in bar 34 (L100x10, grp 2, panel 1); members > 75.4: 44, > 94.2: 30, > 150.5: 12 of 108
+case 20 lam_u 7.702: max 194.8 kN (25.3 per lam) in bar 105 (L65x6, grp 3, panel 6); members > 75.4: 44, > 94.2: 30, > 150.5: 5 of 108; connectors: max |N| 194.7 kN, ends > 75.4: 84 of 216
+case 14 lam_u 7.518: max 168.6 kN (22.4 per lam) in bar 106 (L65x6, grp 3, panel 6); members > 75.4: 31, > 94.2: 8, > 150.5: 4 of 108; connectors: max |N| 168.5 kN, ends > 75.4: 29 of 108
+case 21 lam_u 7.414: max 184.6 kN (24.9 per lam) in bar 105 (L65x6, grp 3, panel 6); members > 75.4: 26, > 94.2: 8, > 150.5: 3 of 108; connectors: max |N| 184.5 kN, ends > 75.4: 51 of 216
+case 13 lam_u 7.177: max 164.2 kN (22.9 per lam) in bar 109 (L65x6, grp 3, panel 6); members > 75.4: 10, > 94.2: 4, > 150.5: 4 of 108; connectors: max |N| 164.1 kN, ends > 75.4: 16 of 216
+case 22 lam_u 7.055: max 161.8 kN (22.9 per lam) in bar 109 (L65x6, grp 3, panel 6); members > 75.4: 8, > 94.2: 4, > 150.5: 4 of 108; connectors: max |N| 161.7 kN, ends > 75.4: 13 of 216
+case 23 lam_u 7.186: max 164.5 kN (22.9 per lam) in bar 109 (L65x6, grp 3, panel 6); members > 75.4: 10, > 94.2: 4, > 150.5: 4 of 108; connectors: max |N| 164.4 kN, ends > 75.4: 17 of 216
+case 24 lam_u 7.214: max 165.1 kN (22.9 per lam) in bar 109 (L65x6, grp 3, panel 6); members > 75.4: 11, > 94.2: 4, > 150.5: 4 of 108; connectors: max |N| 165.0 kN, ends > 75.4: 19 of 216
+case 12 lam_u 5.743: max 305.6 kN (53.2 per lam) in bar 102 (L80x8, grp 3, panel 5); members > 75.4: 39, > 94.2: 31, > 150.5: 12 of 108
+case 15 lam_u 5.542: max 292.8 kN (52.8 per lam) in bar 102 (L80x8, grp 3, panel 5); members > 75.4: 24, > 94.2: 17, > 150.5: 6 of 108; connectors: max |N| 292.7 kN, ends > 75.4: 48 of 216
+case 11 lam_u 5.088: max 152.1 kN (29.9 per lam) in bar 34 (L100x10, grp 2, panel 1); members > 75.4: 26, > 94.2: 13, > 150.5: 1 of 108
+case 25 lam_u 4.707: max 110.5 kN (23.5 per lam) in bar 106 (L65x6, grp 3, panel 6); members > 75.4: 4, > 94.2: 4, > 150.5: 0 of 108; connectors: max |N| 110.5 kN, ends > 75.4: 8 of 216
+
+D. case 13 connectors: 216 ends; |N| >= 0.95 Fs: 144; slip >= 1.00 mm: 74; >= 0.95 mm: 98; >= 0.90 mm: 102; max 1.23 mm
+   diagonals: median 1.00 mm, > 0.5 mm 112 of 144; horizontals: median 0.04, > 0.5 mm 16 of 72
+E. case 1 piece 95 (bar 48 L60x5): N -73.5 kN (N/Npl -0.360), ep 0.0227, bow 5.6 mm
+E. case 1 piece 96 (bar 48 L60x5): N -73.1 kN (N/Npl -0.358), ep 0.0271, bow 4.7 mm
+
+F. Bar model events (compression cap): the step before and the step at which the cap was found
+case 26: bar 106 (L65x6, grp 3) between lam 3.802 and 4.320 (event)
+case 26: bar 109 (L65x6, grp 3) between lam 3.802 and 4.320 (event)
+case 26: bar  48 (L60x5, grp 2) between lam 4.827 and 5.334 (event)
+case 26: bar   2 (L130x12, grp 1) between lam 5.830 and 6.253 (event)
+case 26: bar   3 (L130x12, grp 1) between lam 5.830 and 6.253 (event)
+case 26: bar   6 (L130x12, grp 1) between lam 6.253 and 6.544 (event)
+case 26: bar   7 (L130x12, grp 1) between lam 6.253 and 6.544 (event)
+case 26: bar  67 (L120x10, grp 3) between lam 6.754 and 6.944 (event)
+case 26: bar  68 (L120x10, grp 3) between lam 6.754 and 6.944 (event)
+case 26: bar  10 (L130x12, grp 1) between lam 7.211 and 7.300 (event)
+case 26: bar  11 (L130x12, grp 1) between lam 7.211 and 7.300 (event)
+case 26: bar  75 (L100x10, grp 3) between lam 7.211 and 7.300 (event)
+case 26: bar  76 (L100x10, grp 3) between lam 7.211 and 7.300 (event)
+case 26: bar  99 (L80x8, grp 3) between lam 7.379 and 7.459 (event)
+case 26: bar 100 (L80x8, grp 3) between lam 7.379 and 7.459 (event)
+case 26: bar  66 (L120x10, grp 3) between lam 7.459 and 7.515 (event)
+case 26: bar  69 (L120x10, grp 3) between lam 7.459 and 7.515 (event)
+case 16: bar 106 (L65x6, grp 3) between lam 3.890 and 4.378 (event)
+case 16: bar 109 (L65x6, grp 3) between lam 3.890 and 4.378 (event)
+case 16: bar   2 (L130x12, grp 1) between lam 5.349 and 5.831 (event)
+case 16: bar   3 (L130x12, grp 1) between lam 5.349 and 5.831 (event)
+case 16: bar   6 (L130x12, grp 1) between lam 6.124 and 6.323 (event)
+case 16: bar   7 (L130x12, grp 1) between lam 6.124 and 6.323 (event)
+case 16: bar  10 (L130x12, grp 1) between lam 6.877 and 6.981 (event)
+case 16: bar  11 (L130x12, grp 1) between lam 6.877 and 6.981 (event)
+case 16: bar  67 (L120x10, grp 3) between lam 6.877 and 6.981 (event)
+case 16: bar  68 (L120x10, grp 3) between lam 6.877 and 6.981 (event)
+case 16: bar  75 (L100x10, grp 3) between lam 7.145 and 7.246 (event)
+case 16: bar  76 (L100x10, grp 3) between lam 7.145 and 7.246 (event)
+case 16: bar  66 (L120x10, grp 3) between lam 7.494 and 7.514 (event)
+case 16: bar  69 (L120x10, grp 3) between lam 7.494 and 7.514 (event)
+
+G. bolted members: first end lower 72, higher 0, level (horizontals) 36
+
+H. lam_cr/lam_u - 1 over the FE cases:
+min -50.0 % (case 10), max +10.9 % (case 22)
+
+I. slip at both ends vs rigid, same mesh: 4 el -8.8 %, 6 el -8.9 %, 8 el -8.9 %

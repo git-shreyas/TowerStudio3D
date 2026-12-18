@@ -10,6 +10,8 @@ octave-workspace
 # Run logs and preview images
 paper1/out/log*.txt
 paper1/figures/*.png
+paper1/v2/figures/*.png
+paper1/v2/out/*.log
 
 # macOS
 .DS_Store

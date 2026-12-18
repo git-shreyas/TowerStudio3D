@@ -1,0 +1,1 @@
+5|piece 3|lam_u 8.1289|N_peak -1029.62 kN|N_grav -31.65 kN|(N_peak - N_grav)/lam_u -122.77 kN|N_peak/lam_u -126.66 kN|lam_cr check 7.7767 vs 7.7767

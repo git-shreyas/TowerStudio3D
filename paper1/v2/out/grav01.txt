@@ -1,0 +1,2 @@
+1|piece 3|lam_u 7.8774|N_peak -999.77 kN|N_grav -31.70 kN|(N_peak - N_grav)/lam_u -122.89 kN|N_peak/lam_u -126.92 kN|lam_cr check 7.7767 vs 7.7767
+redundants: 120 pieces, wind they did not receive 8.93 kN (10.9 % of the 81.83 kN applied), self-weight 8.88 kN (with the connection factor 1.35)
