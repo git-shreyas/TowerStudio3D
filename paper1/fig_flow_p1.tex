@@ -1,0 +1,62 @@
+% Flowchart of the solution procedure of paper 1 (Section 3), drawn from ts_fe_gmnia.m and ts_fe_collapse.m.
+% Build: pdflatex fig_flow_p1.tex, then copy fig_flow_p1.pdf to Paper1_Collapse/figures/fig_flow.pdf
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta,calc}
+\definecolor{ink}{HTML}{222222}
+\definecolor{grey}{HTML}{7a7a7a}
+\definecolor{cblue}{HTML}{257de0}
+\definecolor{corange}{HTML}{f47230}
+\definecolor{cgreen}{HTML}{00b894}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=2.2mm]}, line width=0.6pt, draw=ink, text=ink,
+  box/.style={rectangle, draw=ink, align=center, text width=#1, inner sep=3pt, minimum height=7mm},
+  box/.default=70mm,
+  dec/.style={diamond, aspect=3.4, draw=cblue, fill=cblue!8, align=center, inner sep=0pt, text width=#1},
+  dec/.default=44mm,
+  term/.style={rectangle, rounded corners=3mm, draw=#1, fill=#1!10, align=center, text width=33mm, inner sep=3pt, minimum height=8mm},
+  note/.style={align=left, text=grey, font=\scriptsize},
+  lab/.style={font=\scriptsize, inner sep=1.5pt}]
+
+\node[term=grey] (start) {Self-weight and wires in load control};
+\node[box, below=4.5mm of start] (step) {Arc-length step on the wind factor $\lambda$\\[1pt]
+  {\scriptsize cylindrical constraint, $\Delta\lambda\le 0.05$, Newton to $10^{-7}$ of the load norm}};
+\node[dec, below=4.5mm of step] (d1) {$\lambda$ fallen 3\% below the peak $\lambda_p$,\\ or arc length stalled?};
+\node[box, below=5mm of d1] (dyn) {Dynamic check at constant load $1.002\lambda_p$, from rest at the state at $\lambda_p$\\[1pt]
+  {\scriptsize HHT-$\alpha$, 5\% Rayleigh damping, 3 periods $T_1$, up to 3 more if still creeping}};
+\node[dec=40mm, below=5mm of dyn] (d2) {Motion over the\\ last period?};
+\node[box, below=6mm of d2] (newton) {Newton iterations at the held load};
+\node[dec=24mm, below=5mm of newton] (d3) {Converged?};
+\node[box=50mm, dashed, anchor=west] (cont) at ($(newton.east |- d3.east)+(6mm,0)$) {Dynamic continuation: raise $\lambda$ by 0.2\% over one period $T_1$, hold and check again, up to 10 times\\[1pt]
+  {\scriptsize ends in collapse or an unconfirmed peak}};
+
+\coordinate (fork) at ($(d2.east)+(6mm,0)$);
+\node[term=corange, anchor=west] (coll) at ($(fork)+(16mm,8mm)$) {Collapse: $\lambda_u=\lambda_p$};
+\node[term=grey, anchor=west] (unc) at ($(fork)+(16mm,-8mm)$) {Peak unconfirmed, reported as such};
+
+\draw[->] (start) -- (step);
+\draw[->] (step) -- (d1);
+\draw[->] (d1) -- node[lab, right] {yes} (dyn);
+\draw[->] (dyn) -- (d2);
+\draw (d2.east) -- (fork);
+\draw[->] (fork) |- node[lab, pos=0.72, above] {runs away} (coll.west);
+\draw[->] (fork) |- node[lab, pos=0.72, below] {neither} (unc.west);
+\draw[->] (d2) -- node[lab, left] {settles: a member has snapped} (newton);
+\draw[->] (newton) -- (d3);
+\draw[->] (d3) -- node[lab, above] {no} (cont);
+
+% loops on the left
+\coordinate (L1) at ($(step.west)+(-7mm,0)$);
+\coordinate (L2) at ($(step.west)+(-16mm,0)$);
+\draw[->] (d1.west) -- node[lab, above] {no} (d1.west -| L1) -- ($(L1)+(0,1.2mm)$) -- ($(step.west)+(0,1.2mm)$);
+\draw[->] (d3.west) -- node[lab, above, pos=0.6] {yes} (d3.west -| L2) -- ($(L2)+(0,-1.2mm)$) -- ($(step.west)+(0,-1.2mm)$);
+\node[lab, fill=white, align=center, font=\scriptsize] at (L2 |- d2) {settled\\ state\\ joins\\ the path};
+
+\node[note, anchor=west] at ($(dyn.east)+(2mm,0)$) {first check: $\lambda_1=\lambda_p$};
+\node[note, anchor=north, align=center] at ($(cont.south)+(0,-0.8mm)$) {not needed in any run reported here};
+\end{tikzpicture}
+\end{document}

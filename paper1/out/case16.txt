@@ -1,0 +1,1 @@
+16|bar model push-over, bolt slip (ASCE 10 capacities, K = 0.5)|max lam 7.529|top 585 mm|27.3 s||lam at the end 7.520, top 600 mm|events 97

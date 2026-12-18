@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# MATLAB / Octave
+*.asv
+*.m~
+octave-workspace
+
+# Run logs and preview images
+paper1/out/log*.txt
+paper1/figures/*.png
+
+# macOS
+.DS_Store

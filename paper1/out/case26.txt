@@ -1,0 +1,1 @@
+26|bar model push-over, rigid joints (no bolt slip)|max lam 7.549|top 585 mm|0.9 s||lam at the end 7.536, top 600 mm|events 17

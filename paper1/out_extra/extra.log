@@ -1,0 +1,81 @@
+warning: function octave_shims/round.m shadows a built-in function
+warning: called from
+    p1_extra at line 1 column 64
+
+warning: function octave_shims/sortrows.m shadows a core library function
+warning: called from
+    p1_extra at line 1 column 64
+
+== bar model: 45 nodes, 234 DOF (123 translations + 111 rotations), 172 bars (40 beam-column, groups 1), 108 bolted
+== FE rigid: 193 joints, 440 pieces (120 redundants), 40 X crossings, 2393 nodes, 2640 elements, 14214 DOF, 48 fibres per angle, build 3.32 s
+one assembly (internal force + tangent): 0.96 s
+linear top displacement (node 35, z 30.0) under the wind: FE 39.33 mm
+FE frequencies at the gravity state: 2.089 2.178 3.146 6.767 7.138 7.217 Hz
+bar model frequencies at the gravity state: 2.114 2.207 3.000 7.190 7.348 7.403 Hz
+bar model linear top displacement under the wind (gravity-state tangent): 39.50 mm
+apex: FE linear ux 46.43 mm, bar 46.43 mm
+== FE with slip: 216 connectors, 14862 DOF, built in 3.05 s
+linear top ux under wind: slip (stick) 41.79 mm, rigid 39.33 mm
+f no gravity (slip, stick) 2.025 2.115 2.638 6.580 Hz; rigid 2.092 2.181 3.148 6.797 Hz
+3 x wind: ok 1, lam 3.00, 136 of 216 connector ends slipping (|z| > 0.9), max slip 1.05 mm
+== FE design check (LC2, bows L/250, slip): ok 1 lam 1.000, 125.6 s
+    section = 0.1979
+    compression = 0.2448
+    tension = 0.088846
+    net = 0.074703
+    bolt = 0.2953
+    slip = 2.2498
+    slip_mm = 0.7632
+bar model: max compression util 0.248, tension 0.087, bolt 0.299
+ 106 diagonal   L65x6     cl4 Nmin   -22.26  sec 0.144  asce 0.245  bolt 0.295  slip 0.763  gov 0.295
+ 109 diagonal   L65x6     cl4 Nmin   -22.14  sec 0.157  asce 0.244  bolt 0.294  slip 0.760  gov 0.294
+ 105 diagonal   L65x6     cl4 Nmin    20.86  sec 0.156  asce 0.000  bolt 0.278  slip 0.721  gov 0.278
+ 110 diagonal   L65x6     cl4 Nmin    20.89  sec 0.114  asce 0.000  bolt 0.277  slip 0.719  gov 0.277
+   2 leg        L130x12   cl4 Nmin  -167.14  sec 0.197  asce 0.216  bolt NaN  slip NaN  gov 0.216
+   3 leg        L130x12   cl4 Nmin  -167.16  sec 0.198  asce 0.216  bolt NaN  slip NaN  gov 0.216
+   6 leg        L130x12   cl4 Nmin  -152.84  sec 0.195  asce 0.197  bolt NaN  slip NaN  gov 0.197
+   7 leg        L130x12   cl4 Nmin  -152.81  sec 0.196  asce 0.197  bolt NaN  slip NaN  gov 0.197
+  34 horizontal L100x10   cl4 Nmin    13.55  sec 0.050  asce 0.000  bolt 0.180  slip 0.313  gov 0.180
+  10 leg        L130x12   cl4 Nmin  -135.58  sec 0.167  asce 0.175  bolt NaN  slip NaN  gov 0.175
+  11 leg        L130x12   cl4 Nmin  -135.53  sec 0.167  asce 0.175  bolt NaN  slip NaN  gov 0.175
+  98 diagonal   L80x8     cl4 Nmin   -12.95  sec 0.053  asce 0.108  bolt 0.172  slip 0.268  gov 0.172
+max compression: member 106 FE 0.245, bar 0.248
+max bolt: member 106 FE 0.295, bar 0.299
+class 4 pieces: 440 of 440; min Aeff/A 0.933; connectors past slip 50 of 216, max slip 0.76 mm
+worst peak member: 154 leg L90x8 gov 0.019
+group 1 leg       :  40 members, 0 bolted, sections L100x10 L130x12 L90x8, mass 2660 kg
+group 2 horizontal:  36 members, 36 bolted, sections L100x10 L50x4 L60x5 L65x6 L70x7 L90x8, mass 762 kg
+group 3 diagonal  :  72 members, 72 bolted, sections L100x10 L120x10 L65x6 L80x8 L90x9, mass 3796 kg
+group 4 plan      :   8 members, 0 bolted, sections L65x6, mass 119 kg
+group 5 arm       :  16 members, 0 bolted, sections L100x10 L90x9, mass 813 kg
+steel mass with connection factor 11002.3 kg (bare 8149.8 kg), hardware 4000 kg
+load pg: Fx 0.00 Fy 0.00 Fz -152.08 kN, Mx-base 0.0 kN m
+load pw: Fx 81.83 Fy 0.00 Fz 0.00 kN, Mx-base 1647.6 kN m
+load pb: Fx 0.00 Fy 20.00 Fz 0.00 kN, Mx-base 0.0 kN m
+bolt group 2: preload 16.48 kN, slip load 9.89 kN, shear 75.36 kN, bearing 150.53 kN, gap 1.00 mm, kj 2e+08 N/m
+bolt group 3: preload 16.48 kN, slip load 9.89 kN, shear 75.36 kN, bearing 150.53 kN, gap 1.00 mm, kj 2e+08 N/m
+
+  Test                                                       computed      reference       error    result
+  F1 rigid-body force / EA                                3.17761e-16              0    3.18e-16      pass
+  F2 tangent vs FD, elastic                               1.57019e-06              0    1.57e-06      pass
+  F2 tangent vs FD, yielding (9/9 points)                 4.67787e-05              0    4.68e-05      pass
+  F3 Euler column, 1 equal element(s): Pcr/Pe                 1.21585              1    2.16e-01      pass
+  F3 Euler column, 2 equal element(s): Pcr/Pe                 1.00752              1    7.52e-03      pass
+  F3 Euler column, 4 equal element(s): Pcr/Pe                 1.00051              1    5.12e-04      pass
+  F3 Euler column, 8 equal element(s): Pcr/Pe                 1.00003              1    3.28e-05      pass
+  F4 roll-up, half circle (lam 1.000): |tip - exact|/L     8.5638e-07              0    8.56e-07      pass
+  F4 roll-up, full circle (lam 1.000): |tip - root|/L     7.59956e-06              0    7.60e-06      pass
+  F5 Lee's frame limit load P L^2/EI                          18.5577         18.552    3.06e-04      pass
+  F5 Lee's frame snap-back traced (1 = yes)                         1              1    0.00e+00      pass
+  F6 portal collapse load H / (4 Mp/h)                        1.01355              1    1.35e-02      pass
+  F7 cantilever f1 / exact                                   0.996575              1   -3.43e-03      pass
+  F9 HHT free vibration: period / modal period                1.00091              1    9.15e-04      pass
+  F8 GMNIA angle column Nu/Npl, 6 el. (16 el.: 0.3258)       0.326986       0.325809    3.61e-03      pass
+  F10 slip law vs bar joint law, +-3 mm cycles: max|dN|/max|N|    6.09528e-07              0    6.10e-07      pass
+  F11 connector tangent vs FD (200/216 ends slipping)     1.42762e-07              0    1.43e-07      pass
+  F12 FE line gravity: wire tension FE / bar (worst)                1              1    1.91e-07      pass
+  F12 FE line gravity: support reactions / weight                   1              1   -9.08e-10      pass
+  F13 tower superelement: static condensation error       3.87116e-11              0    3.87e-11      pass
+  F13 tower superelement: f1..f3 / full FE (worst)            1.00213              1    2.13e-03      pass
+  21 of 21 passed
+DONE
