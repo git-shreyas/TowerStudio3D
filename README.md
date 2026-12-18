@@ -6,7 +6,7 @@ This archive holds the code, input and results behind the paper
 
 Every number, table and figure of the paper comes from the files here. Version 1.1.0 adds, in `paper1/v2`, the numbers, tables and figures of the revised paper prepared for *Results in Engineering*, all computed from the same saved collapse analyses.
 
-Archived on Zenodo: version 1.0.0, [doi:10.5281/zenodo.25371716](https://doi.org/10.5281/zenodo.25371716); all versions, [doi:10.5281/zenodo.25371715](https://doi.org/10.5281/zenodo.25371715).
+Archived on Zenodo: version 1.1.0, [doi:10.5281/zenodo.25379653](https://doi.org/10.5281/zenodo.25379653); version 1.0.0, [doi:10.5281/zenodo.25371716](https://doi.org/10.5281/zenodo.25371716); all versions, [doi:10.5281/zenodo.25371715](https://doi.org/10.5281/zenodo.25371715).
 
 ## Contents
 
