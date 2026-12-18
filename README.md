@@ -6,7 +6,7 @@ This archive holds the code, input and results behind the paper
 
 Every number, table and figure of the paper comes from the files here. Version 1.1.0 adds, in `paper1/v2`, the numbers, tables and figures of the revised paper prepared for *Results in Engineering*, all computed from the same saved collapse analyses. Version 1.2.0 adds, in `paper1/v3`, the closed-form model of the second revision, the IS 802-sized version of the same geometry, the post-peak mechanism of every saved run and one more finite-element case (35, a dynamic check with a finer time step and lighter damping).
 
-Archived on Zenodo: version 1.1.0, [doi:10.5281/zenodo.25379653](https://doi.org/10.5281/zenodo.25379653); version 1.0.0, [doi:10.5281/zenodo.25371716](https://doi.org/10.5281/zenodo.25371716); all versions, [doi:10.5281/zenodo.25371715](https://doi.org/10.5281/zenodo.25371715).
+Archived on Zenodo: version 1.2.0, [doi:10.5281/zenodo.25393857](https://doi.org/10.5281/zenodo.25393857); version 1.1.0, [doi:10.5281/zenodo.25379653](https://doi.org/10.5281/zenodo.25379653); version 1.0.0, [doi:10.5281/zenodo.25371716](https://doi.org/10.5281/zenodo.25371716); all versions, [doi:10.5281/zenodo.25371715](https://doi.org/10.5281/zenodo.25371715).
 
 ## Contents
 
