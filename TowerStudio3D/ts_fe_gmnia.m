@@ -15,7 +15,7 @@ function R = ts_fe_gmnia(fe, pg, pv, opt)
 %   opt.dynamic (true): collapse under load control. The wind grows with time, so the tower collapses only when it
 %   finds no equilibrium at all. At every peak of the static path (and wherever the arc length stalls) the load is
 %   held opt.dover (0.002) above it and the tower is released in implicit dynamics (HHT-alpha, 5 % Rayleigh
-%   damping, opt.tdyn = 3 periods of the first mode, from rest; a time step that does not converge is retried
+%   damping, opt.tdyn = 3 periods of the first mode, from rest; opt.dyn_np (32) steps per period and opt.dyn_xi (0.05) damping ratio; a time step that does not converge is retried
 %   with 2, 4, ... 64 sub-steps):
 %     - it settles on a new equilibrium (a member snapped and the lattice redistributed): the static path is cut
 %       at the peak and continues from the settled state, first brought to static equilibrium under the held load
@@ -113,8 +113,10 @@ function D = dynsnap(fe, pg, pv, S0, lamd, cd, dir, o, u0, st)
 % from that motion, the load ramped from st.lam to lamd over the first period and then held for opt.tdyn periods
 t0 = tic;
 [~, K0] = ts_fe_asm(fe, ts_fe_state(fe));  Mo = ts_fe_modal(fe, K0, 1);  f1 = Mo.f(1);  T1 = 1/f1;
-np = 32;  t = 0:T1/np:o.tdyn*T1;
-dopt = struct('xi',0.05,'fr',[f1 5*f1],'S0',S0,'rec',cd,'alpha',-0.05,'a0',zeros(fe.ndof,1),'nsub',[2 4 8 16 32 64]);
+np = 32;  if isfield(o,'dyn_np'), np = o.dyn_np; end  % steps per period of the first mode
+xi = 0.05;  if isfield(o,'dyn_xi'), xi = o.dyn_xi; end  % Rayleigh damping ratio at f1 and 5 f1
+t = 0:T1/np:o.tdyn*T1;
+dopt = struct('xi',xi,'fr',[f1 5*f1],'S0',S0,'rec',cd,'alpha',-0.05,'a0',zeros(fe.ndof,1),'nsub',[2 4 8 16 32 64]);
 if nargin < 10
     Rd = ts_fe_dynamic(fe, pg + lamd*pv, pv, [], t, dopt);
 else

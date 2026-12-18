@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or these results, please cite the paper given under preferred-citation."
 type: software
 title: "TowerStudio3D: code and results for 'Nonlinear characterization of bolted-joint slip in the wind collapse of a steel lattice transmission tower'"
-abstract: "The part of the TowerStudio3D package (GNU Octave / MATLAB) used in the wind-collapse study of a 33 m bolted angle-steel transmission tower: model build and loads, bar model, and an advanced finite-element model of co-rotational fibre beams with eccentric ends and bolt-group slip connectors, with a collapse analysis that checks every peak of the static path dynamically. Includes the scripts of the 29 analyses, the saved results, and the scripts that write the paper's tables and figures. Version 1.1.0 adds the post-processing, gravity, bar-model and IS 802 scripts and results of the revised paper."
+abstract: "The part of the TowerStudio3D package (GNU Octave / MATLAB) used in the wind-collapse study of a 33 m bolted angle-steel transmission tower: model build and loads, bar model, and an advanced finite-element model of co-rotational fibre beams with eccentric ends and bolt-group slip connectors, with a collapse analysis that checks every peak of the static path dynamically. Includes the scripts of the 29 analyses, the saved results, and the scripts that write the paper's tables and figures. Version 1.1.0 adds the post-processing, gravity, bar-model and IS 802 scripts and results of the revised paper. Version 1.2.0 adds the closed-form slip model, the IS 802-sized tower, the post-peak mechanism and a dynamic-check robustness case."
 authors:
   - given-names: "Shreyas"
     family-names: "A V"
@@ -10,15 +10,15 @@ authors:
     family-names: "Ananthayya"
   - given-names: "P K"
     family-names: "Umesha"
-version: "1.1.0"
-doi: "10.5281/zenodo.25379653"
+version: "1.2.0"
+doi: "10.5281/zenodo.25371715"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25371715"
     description: "Concept DOI: all versions of this software"
   - type: doi
     value: "10.5281/zenodo.25379653"
-    description: "Version 1.1.0, cited in the revised paper"
+    description: "Version 1.1.0"
   - type: doi
     value: "10.5281/zenodo.25371716"
     description: "Version 1.0.0"

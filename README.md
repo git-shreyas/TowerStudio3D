@@ -4,7 +4,7 @@ This archive holds the code, input and results behind the paper
 
 > Shreyas A V, M B Ananthayya, P K Umesha. *Nonlinear characterization of bolted-joint slip in the wind collapse of a steel lattice transmission tower.* Manuscript, 2026.
 
-Every number, table and figure of the paper comes from the files here. Version 1.1.0 adds, in `paper1/v2`, the numbers, tables and figures of the revised paper prepared for *Results in Engineering*, all computed from the same saved collapse analyses.
+Every number, table and figure of the paper comes from the files here. Version 1.1.0 adds, in `paper1/v2`, the numbers, tables and figures of the revised paper prepared for *Results in Engineering*, all computed from the same saved collapse analyses. Version 1.2.0 adds, in `paper1/v3`, the closed-form model of the second revision, the IS 802-sized version of the same geometry, the post-peak mechanism of every saved run and one more finite-element case (35, a dynamic check with a finer time step and lighter damping).
 
 Archived on Zenodo: version 1.1.0, [doi:10.5281/zenodo.25379653](https://doi.org/10.5281/zenodo.25379653); version 1.0.0, [doi:10.5281/zenodo.25371716](https://doi.org/10.5281/zenodo.25371716); all versions, [doi:10.5281/zenodo.25371715](https://doi.org/10.5281/zenodo.25371715).
 
@@ -22,6 +22,7 @@ Archived on Zenodo: version 1.1.0, [doi:10.5281/zenodo.25379653](https://doi.org
 | `paper1/fig_flow_p1.tex` | The flowchart of the solution procedure (LaTeX, TikZ). |
 | `paper1/out/` | The saved results: `caseNN.mat` (push-over path, dynamic checks, member table, deformed shape and connector slip at the peak) and a one-line summary `caseNN.txt`. |
 | `paper1/out_extra/` | The results and printout of `p1_extra.m`. |
+| `paper1/v3/` | Version 1.2.0: `p1v3_size.m` (IS 802 sizing of the geometry, saved to `out/sized.mat`), `p1v3_lin.m` (linear finite-element analyses of the study tower and the sized tower, the inputs of the model), `p1v3_postpeak.m` (which member keeps deforming after each collapse peak), `p1v3_model.py` (the closed-form model and its two tables), `p1v3_case.m` (extra finite-element cases 31 to 43; case 35 was run for the paper), `run_v3.sh`, and the results in `out/` and `tables/`. |
 | `paper1/v2/` | Version 1.1.0, the revised paper: `p1v2_post.m` (bracing forces by face, bolt-group forces, connector statistics and other numbers taken from the saved runs), `p1v2_grav.m` (gravity-only state of a case, to split the leg force), `p1v2_bar_fine.m` (the two bar-model push-overs in 2 mm steps), `p1v2_is802.m` (IS 802 check and sizing of the study tower), `p1v2_tables.py` and `fig_p1v2.py` (the new tables and the redrawn figures), `run_v2.sh` (all of them in order), and their results in `out/`, `tables/` and `figures/`. |
 
 The graphical application and the other modules of TowerStudio3D are not part of this release.
@@ -75,6 +76,15 @@ Repeat in MATLAB: run `p1_matlab_check.m` from the `paper1` folder.
 
 The scripts run with one thread per process in the study (`OMP_NUM_THREADS=1`), as `run_all.sh` sets.
 
+Second revision (version 1.2.0), from the `paper1/v3` folder (it reads `../out`):
+
+```
+sh run_v3.sh
+CASE=35 octave-cli p1v3_case.m
+```
+
+The first takes about a minute; case 35 takes 1 to 2 hours on one core. `ts_fe_gmnia.m` gained two options for case 35, `dyn_np` (time steps per period of the first mode in a dynamic check, default 32) and `dyn_xi` (damping ratio, default 0.05); with the defaults every earlier result is unchanged.
+
 ## Checks of this archive
 
 From a fresh copy of this archive, on 18 December 2026:
@@ -85,6 +95,8 @@ From a fresh copy of this archive, on 18 December 2026:
 - `p1_extra.m` printed the same values apart from run times and one benchmark error at round-off level (3.87121e-11 against 3.87116e-11).
 
 For version 1.1.0, from a fresh copy on 18 December 2026, `run_v2.sh` took 2 min 53 s. Every text result in `paper1/v2/out` (17 gravity states, the bar-model events, the post-processing printout and the IS 802 check) and the three tables were written byte for byte as saved, the saved arrays agreed exactly, and the three figures were the same apart from the creation date stored in each PDF.
+
+For version 1.2.0, from a fresh copy on 19 December 2026, `run_v3.sh` took 11 s, and the linear analyses, the post-peak printout, the model printout and the two tables were written byte for byte as saved. Case 35 (`out/case35.txt`) ran in 643 s: with 256 steps per period and 1% damping the dynamic check of the first snap of case 2 still settled (+3 mm against +2 mm) and the collapse factor was 7.918, as in case 2.
 
 ## Licence and citation
 
