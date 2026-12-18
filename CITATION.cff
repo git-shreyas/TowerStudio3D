@@ -11,6 +11,14 @@ authors:
   - given-names: "P K"
     family-names: "Umesha"
 version: "1.0.0"
+doi: "10.5281/zenodo.25371716"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25371715"
+    description: "Concept DOI: all versions of this software"
+  - type: doi
+    value: "10.5281/zenodo.25371716"
+    description: "Version 1.0.0, cited in the paper"
 date-released: "2026-12-18"
 repository-code: "https://github.com/git-shreyas/TowerStudio3D"
 license: MIT

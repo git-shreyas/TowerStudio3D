@@ -6,6 +6,8 @@ This archive holds the code, input and results behind the paper
 
 Every number, table and figure of the paper comes from the files here.
 
+Archived on Zenodo: version 1.0.0, [doi:10.5281/zenodo.25371716](https://doi.org/10.5281/zenodo.25371716); all versions, [doi:10.5281/zenodo.25371715](https://doi.org/10.5281/zenodo.25371715).
+
 ## Contents
 
 | Folder | What it holds |
