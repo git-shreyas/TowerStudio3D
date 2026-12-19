@@ -1,0 +1,5 @@
+uniform joints, reference (free travel 1 mm, eta 0.25): lam_u 2.116
+uniform joints at the sample means (free travel 0.75 mm, eta 0.625): lam_u 2.247
+uniform joints, free travel 0.75 mm, eta 0.250: lam_u 2.167
+uniform joints, free travel 1.00 mm, eta 0.625: lam_u 2.235
+400 random-joint samples (free travel U(0, 1.5) mm, eta U(0.25, 1.0) per connector): mean 2.270 sd 0.040, 5% 2.206, 95% 2.338; mean - uniform-at-means +0.023

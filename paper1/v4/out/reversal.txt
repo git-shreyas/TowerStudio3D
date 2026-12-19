@@ -1,0 +1,7 @@
+op_t1_c0_both.mat          to lam 7.70: 0 of 216 connectors unload by more than their stick slip (largest unloading 0.007 mm, stick slip 0.049 mm)
+op_t1_c1_both.mat          to lam 7.50: 2 of 216 connectors unload by more than their stick slip (largest unloading 0.057 mm, stick slip 0.049 mm)
+op_t1_c2_both.mat          to lam 7.20: 2 of 216 connectors unload by more than their stick slip (largest unloading 0.083 mm, stick slip 0.049 mm)
+op_t1_c3_both.mat          to lam 7.10: 0 of 216 connectors unload by more than their stick slip (largest unloading 0.041 mm, stick slip 0.049 mm)
+op_t1_c2_one.mat           to lam 7.60: 0 of 108 connectors unload by more than their stick slip (largest unloading 0.038 mm, stick slip 0.049 mm)
+op_t2_c2_both.mat          to lam 2.12: 0 of 216 connectors unload by more than their stick slip (largest unloading 0.036 mm, stick slip 0.049 mm)
+op_t2_c2_one.mat           to lam 2.34: 0 of 108 connectors unload by more than their stick slip (largest unloading 0.039 mm, stick slip 0.049 mm)

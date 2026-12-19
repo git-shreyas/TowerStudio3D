@@ -104,12 +104,14 @@ def lam_pred(fn, ref, imp, w):
 w = fit(X, y)
 loo, opo = [], []
 for i, d in enumerate(data):
-    msk = np.ones(len(data), bool); msk[i] = False
-    loo.append(lam_pred(d[4], d[6], d[2], fit(X[msk], y[msk], seed=i))); opo.append(lam_at(cache[d[4]][1], d[6] * 1e3))
+    msk = np.ones(len(data), bool); msk[i] = False; c0 = y[msk].mean()
+    P_, out_, ic_ = cache[d[4]]; loo.append(lam_at(out_, d[6] * 1e3 * c0)); opo.append(lam_at(out_, d[6] * 1e3))
 fig, axs = plt.subplots(1, 2, figsize=(W2, 62 * MM))
 zz = np.linspace(0, 1.1, 100)
-axs[0].plot(zz, chi(w, np.c_[zz, np.ones_like(zz)]), color=C1, lw=1.4, label='closure, bows $L/1000$')
-axs[0].plot(zz, chi(w, np.c_[zz, np.zeros_like(zz)]), color=C3, lw=1.4, ls='--', label='closure, perfect geometry')
+cc = y.mean(); cl = np.sum(X[:, 0] * (1 - y)) / np.sum(X[:, 0] ** 2)
+axs[0].axhline(cc, color=C1, lw=1.4, label='constant (best left out)')
+axs[0].plot(zz, 1 - cl * zz, color=GREY, lw=1.1, ls='--', label='linear in $z$')
+axs[0].plot(zz, chi(w, np.c_[zz, np.ones_like(zz)]), color=C4, lw=1.1, ls=':', label='network, bows $L/1000$')
 for d in data:
     axs[0].plot(d[1], d[3], 'o' if d[2] else 's', ms=6, mfc='white', mec=C2 if d[2] else C3, mew=1.4)
 OFF = {20: (5, 2), 21: (5, 2), 14: (5, 2), 22: (6, -3), 19: (7, -3), 13: None, 23: None, 24: None}
@@ -124,7 +126,7 @@ fe = np.array([d[5] for d in data])
 lo, hi = 6.95, 7.85
 axs[1].plot([lo, hi], [lo, hi], color=GREY, lw=0.8, ls='--')
 axs[1].plot(fe, opo, 'o', ms=6, mfc='white', mec=C4, mew=1.4, label='operator, rigid leg resistance (mean error 2.1%)')
-axs[1].plot(fe, loo, 'o', ms=6, color=C1, mec='white', mew=0.8, label='operator + closure, left out (0.96%)')
+axs[1].plot(fe, loo, 'o', ms=6, color=C1, mec='white', mew=0.8, label='operator, constant correction left out (0.74%)')
 axs[1].set_xlim(lo, hi); axs[1].set_ylim(lo, hi); axs[1].set_aspect('equal')
 axs[1].set_xlabel(r'Finite-element $\lambda_u$'); axs[1].set_ylabel(r'Predicted $\lambda_u$'); axs[1].legend(frameon=False, loc='upper left', fontsize=6.3)
 tag(axs[0], '(a)'); tag(axs[1], '(b)')
@@ -141,14 +143,14 @@ for mode in ['both', 'one']:
     HB, NB0, NBg = B['HB'], B['NB0'].ravel(), B['NBg'].ravel(); out = path(P, 2.8, 0.01)
     lam = np.array([o[0] for o in out]); Nb = np.array([-(l * NB0 + NBg - HB.T @ (o[3] - P['kj'] * o[2])) for l, o in zip(lam, out)])
     series[mode] = (lam, Nb[:, :2])
-for j, (ax, R, ttl) in enumerate([(axs[0], 33.4, 'Horizontal L45$\\times$4 (bar 48)'), (axs[1], 175.9, 'Base-panel leg L80$\\times$6 (bar 15)')]):
+for j, (ax, R, ttl) in enumerate([(axs[0], 33.4, 'Windward horizontal L45$\\times$4, 16.5 m'), (axs[1], 175.9, 'Leeward leg L80$\\times$6, panel 4')]):
     for key in ['rigid', 'both', 'one']:
         c, ls, lab = sty[key]; lam, N = series[key]; ax.plot(lam, N[:, j] / 1e3, ls, color=c, lw=1.3, label=lab)
     if j == 0:
-        ax.axhline(R, color=INK, lw=0.7, ls=':'); ax.text(0.05, R * 1.02, 'resistance %.1f kN' % R, fontsize=6.5, color=INK, va='bottom')
+        ax.axhline(R, color=INK, lw=0.7, ls=':'); ax.text(0.05, R * 1.02, 'yielded at rigid peak, %.1f kN' % R, fontsize=6.5, color=INK, va='bottom')
     else:
         ax.axhspan(175.3, 176.5, color=LGREY, lw=0); ax.axhline(175.9, color=INK, lw=0.7, ls=':')
-        ax.text(0.05, 180, 'resistance 175.3 to 176.5 kN', fontsize=6.5, color=INK, va='bottom')
+        ax.text(0.05, 180, 'fails with slip, 175.3 to 176.5 kN', fontsize=6.5, color=INK, va='bottom')
     ax.set_title(ttl); ax.set_xlabel(r'Load factor $\lambda$'); ax.set_ylabel('Compression (kN)'); ax.set_xlim(0, 2.8)
 for lu, c in [(2.623, GREY), (2.112, C1), (2.338, C2)]:
     for ax in axs: ax.axvline(lu, color=c, lw=0.6, alpha=0.7)
@@ -157,13 +159,16 @@ axs[0].set_ylim(0, 60); axs[1].set_ylim(0, 230); axs[0].legend(frameon=False, lo
 tag(axs[0], '(a)'); tag(axs[1], '(b)')
 fig.tight_layout(); fig.savefig('fig_sized.pdf'); plt.close(fig)
 
-# Figure 5: fragility
-F = np.load('fragility_400.npy'); lu = np.sort(F[:, 0]); p = (np.arange(len(lu)) + 0.5) / len(lu)
+# Figure 5: scatter of the joints (revision_checks.py scatter 400)
+import re
+lu = np.sort(np.load('scatter_400.npy')); p = (np.arange(len(lu)) + 0.5) / len(lu)
+st = open('scatter.txt').read()
+u_ref = float(re.search(r'reference .*?lam_u ([\d.]+)', st).group(1)); u_mean = float(re.search(r'sample means .*?lam_u ([\d.]+)', st).group(1))
 fig, ax = plt.subplots(figsize=(W2 * 0.62, 60 * MM))
 ax.step(lu, p, where='mid', color=C1, lw=1.4)
-for x, lab, c in [(2.623, 'rigid joints, FE', GREY), (2.112, r'uniform $\delta_0$ = 1 mm, FE', C2)]:
-    ax.axvline(x, color=c, lw=0.9, ls='--'); ax.text(x - 0.008, 0.5, lab, rotation=90, ha='right', va='center', fontsize=6.5, color=INK)
-ax.text(lu[int(0.75 * len(lu))] + 0.01, 0.72, '400 operator samples:\nrandom clearance and\npreload per bolt group', fontsize=6.5, color=INK, va='top')
-ax.set_xlabel(r'Collapse load factor $\lambda_u$'); ax.set_ylabel('Cumulative fraction of samples'); ax.set_ylim(0, 1); ax.set_xlim(2.05, 2.68)
+for x, lab, c in [(u_mean, 'uniform joints at the sample means', GREY), (u_ref, r'uniform joints, $\delta_0$ = 1 mm, $\eta$ = 0.25', C2)]:
+    ax.axvline(x, color=c, lw=0.9, ls='--'); ax.text(x - 0.003, 0.5, lab, rotation=90, ha='right', va='center', fontsize=6.5, color=INK)
+ax.set_xlabel(r'Collapse load factor $\lambda_u$ (leeward panel-4 leg at 176 kN)'); ax.set_ylabel('Cumulative fraction of samples'); ax.set_ylim(0, 1)
+lo = min(lu[0], u_ref, u_mean) - 0.02; hi = max(lu[-1], u_ref, u_mean) + 0.02; ax.set_xlim(lo, hi)
 fig.tight_layout(); fig.savefig('fig_fragility.pdf'); plt.close(fig)
-print('mean LOO error %.2f%%, operator only %.2f%%' % (np.mean(np.abs(np.array(loo) / fe - 1)) * 100, np.mean(np.abs(np.array(opo) / fe - 1)) * 100))
+print('mean LOO error (constant) %.2f%%, operator only %.2f%%' % (np.mean(np.abs(np.array(loo) / fe - 1)) * 100, np.mean(np.abs(np.array(opo) / fe - 1)) * 100))

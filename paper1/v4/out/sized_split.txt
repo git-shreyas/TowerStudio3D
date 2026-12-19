@@ -1,0 +1,12 @@
+bar 15 sticking: compression per unit lam 66.4 kN, gravity 12.7 kN
+bar 14 sticking: compression per unit lam 66.5 kN, gravity 12.7 kN
+bar 48 sticking: compression per unit lam 20.2 kN, gravity -3.6 kN
+sticking: bar 15 reaches 175.3 kN at lam 2.450
+sticking: bar 15 reaches 176.5 kN at lam 2.468
+sticking: bar 15 reaches 180.4 kN at lam 2.527
+sticking: bar 48 reaches 33.4 kN at lam 1.833
+both: operator at lam 2.120: bar 15 176.2 kN, wind part per unit lam 77.1 kN
+one: operator at lam 2.340: bar 15 177.6 kN, wind part per unit lam 70.8 kN
+FE case 41: bar 15 wind part per unit lam 63.9 kN (gravity 12.7)
+FE case 42: bar 15 wind part per unit lam 77.0 kN (gravity 12.7)
+FE case 43: bar 15 wind part per unit lam 70.1 kN (gravity 12.7)

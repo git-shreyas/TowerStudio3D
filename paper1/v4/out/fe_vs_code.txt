@@ -1,0 +1,6 @@
+tower 2 case 41: members above ASCE Pc at FE peak: 17 of 173; top N/Pc_asce: bar 15 180 kN 2.04 (EN 2.30), bar 14 179 kN 2.03 (EN 2.29), bar 11 226 kN 2.01 (EN 2.27)
+tower 2 case 42: members above ASCE Pc at FE peak: 12 of 173; top N/Pc_asce: bar 14 176 kN 1.98 (EN 2.24), bar 15 175 kN 1.98 (EN 2.23), bar 10 210 kN 1.87 (EN 2.10)
+tower 2 case 43: members above ASCE Pc at FE peak: 12 of 173; top N/Pc_asce: bar 14 177 kN 2.00 (EN 2.26), bar 15 177 kN 1.99 (EN 2.25), bar 10 220 kN 1.96 (EN 2.21)
+tower 1 case 1: members above ASCE Pc at FE peak: 16 of 173; top N/Pc_asce: bar 109 195 kN 2.25 (EN 2.40), bar 106 124 kN 1.44 (EN 1.53), bar 2 1000 kN 1.31 (EN 1.48)
+tower 1 case 13: members above ASCE Pc at FE peak: 10 of 173; top N/Pc_asce: bar 109 164 kN 1.90 (EN 2.02), bar 106 163 kN 1.88 (EN 2.00), bar 2 981 kN 1.29 (EN 1.45)
+tower 1 case 14: members above ASCE Pc at FE peak: 10 of 173; top N/Pc_asce: bar 106 169 kN 1.95 (EN 2.08), bar 109 168 kN 1.94 (EN 2.07), bar 2 992 kN 1.30 (EN 1.47)

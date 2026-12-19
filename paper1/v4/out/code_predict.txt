@@ -1,0 +1,18 @@
+tower 2 ASCE10 rigid: predicted lam_u 1.141 (FE 2.623, case 41, -56.5%), governing bar 14: leeward leg, L80x6, z 12.0-16.5 m, 89.1 kN of 88.6 kN
+tower 2 ASCE10 both : predicted lam_u 1.001 (FE 2.112, case 42, -52.6%), governing bar 14: leeward leg, L80x6, z 12.0-16.5 m, 89.3 kN of 88.6 kN
+tower 2 ASCE10 one  : predicted lam_u 1.042 (FE 2.338, case 43, -55.4%), governing bar 14: leeward leg, L80x6, z 12.0-16.5 m, 89.1 kN of 88.6 kN
+tower 2 IS802  rigid: predicted lam_u 1.142 (FE 2.623, case 41, -56.5%), governing bar 14: leeward leg, L80x6, z 12.0-16.5 m, 89.1 kN of 88.6 kN
+tower 2 IS802  both : predicted lam_u 1.001 (FE 2.112, case 42, -52.6%), governing bar 14: leeward leg, L80x6, z 12.0-16.5 m, 89.3 kN of 88.6 kN
+tower 2 IS802  one  : predicted lam_u 1.043 (FE 2.338, case 43, -55.4%), governing bar 14: leeward leg, L80x6, z 12.0-16.5 m, 89.1 kN of 88.6 kN
+tower 2 EN50341 rigid: predicted lam_u 0.990 (FE 2.623, case 41, -62.3%), governing bar 14: leeward leg, L80x6, z 12.0-16.5 m, 78.5 kN of 78.5 kN
+tower 2 EN50341 both : predicted lam_u 0.876 (FE 2.112, case 42, -58.5%), governing bar 14: leeward leg, L80x6, z 12.0-16.5 m, 78.8 kN of 78.5 kN
+tower 2 EN50341 one  : predicted lam_u 0.910 (FE 2.338, case 43, -61.1%), governing bar 14: leeward leg, L80x6, z 12.0-16.5 m, 79.2 kN of 78.5 kN
+tower 1 ASCE10 rigid: predicted lam_u 3.800 (FE 7.877, case 1, -51.8%), governing bar 106: side diagonal, L65x6, z 21.0-24.0 m, 86.8 kN of 86.6 kN
+tower 1 ASCE10 both : predicted lam_u 3.781 (FE 7.177, case 13, -47.3%), governing bar 106: side diagonal, L65x6, z 21.0-24.0 m, 86.8 kN of 86.6 kN
+tower 1 ASCE10 one  : predicted lam_u 3.856 (FE 7.518, case 14, -48.7%), governing bar 106: side diagonal, L65x6, z 21.0-24.0 m, 86.7 kN of 86.6 kN
+tower 1 IS802  rigid: predicted lam_u 3.801 (FE 7.877, case 1, -51.7%), governing bar 106: side diagonal, L65x6, z 21.0-24.0 m, 86.8 kN of 86.6 kN
+tower 1 IS802  both : predicted lam_u 3.782 (FE 7.177, case 13, -47.3%), governing bar 106: side diagonal, L65x6, z 21.0-24.0 m, 86.8 kN of 86.6 kN
+tower 1 IS802  one  : predicted lam_u 3.857 (FE 7.518, case 14, -48.7%), governing bar 106: side diagonal, L65x6, z 21.0-24.0 m, 86.7 kN of 86.6 kN
+tower 1 EN50341 rigid: predicted lam_u 3.560 (FE 7.877, case 1, -54.8%), governing bar 106: side diagonal, L65x6, z 21.0-24.0 m, 81.4 kN of 81.2 kN
+tower 1 EN50341 both : predicted lam_u 3.545 (FE 7.177, case 13, -50.6%), governing bar 106: side diagonal, L65x6, z 21.0-24.0 m, 81.3 kN of 81.2 kN
+tower 1 EN50341 one  : predicted lam_u 3.605 (FE 7.518, case 14, -52.1%), governing bar 106: side diagonal, L65x6, z 21.0-24.0 m, 81.3 kN of 81.2 kN

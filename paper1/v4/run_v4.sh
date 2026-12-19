@@ -15,3 +15,12 @@ BARS="[48 15 14 10 11]" TOWER=2 CLRS=2 $OCT -q $V/export_bars.m > export_bars.lo
 "$PY" -I $V/sized_test.py > sized_test.txt
 "$PY" -I $V/bolts_sized.py > bolts_sized.txt
 "$PY" -I $V/fragility.py 400 > fragility.txt
+# revision (19 Dec 2026): all-member force functionals, code resistances, checks asked for in review
+for t in 1 2; do TOWER=$t CLRS=2 MODES="both one" $OCT -q $V/export_all.m > export_all_t$t.log 2>&1; done
+$OCT -q $V/pc_en.m > pc_en.log 2>&1
+"$PY" -I $V/code_predict.py > code_predict.txt
+"$PY" -I $V/fe_vs_code.py > fe_vs_code.txt
+"$PY" -I $V/sized_split.py > sized_split.txt
+"$PY" -I $V/revision_checks.py closure > closure_rev.txt
+"$PY" -I $V/revision_checks.py reversal > reversal.txt
+"$PY" -I $V/revision_checks.py scatter 400 > scatter.txt
