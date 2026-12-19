@@ -21,3 +21,5 @@ paper1/v4/out/*.log
 paper1/v4/out/*.npy
 paper1/v4/out/all_*.mat
 paper1/v4/out/pc_en_*.mat
+paper1/v5/out/*.log
+paper1/v5/out/*.part

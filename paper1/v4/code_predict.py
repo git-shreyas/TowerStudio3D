@@ -22,7 +22,8 @@ def desc(A, b):
 
 def member_util(A, Ne, Pc):
     nb = len(Pc); comp = np.zeros(nb); ten = np.zeros(nb)
-    np.maximum.at(comp, A['orig'] - 1, -Ne); np.maximum.at(ten, A['orig'] - 1, Ne)
+    k = A['orig'] > 0   # redundant members (orig 0) belong to no bar
+    np.maximum.at(comp, A['orig'][k] - 1, -Ne[k]); np.maximum.at(ten, A['orig'][k] - 1, Ne[k])
     uc = np.where(Pc > 0, comp / Pc, 0); ut = np.where(A['Pt'] > 0, ten / A['Pt'], 0)
     return np.maximum(uc, ut), comp
 

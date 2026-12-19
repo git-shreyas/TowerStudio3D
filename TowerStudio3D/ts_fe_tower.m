@@ -27,6 +27,10 @@ function [fe, info] = ts_fe_tower(m, opt)
 %       bolted member (its own bolt group at each end); 'one': at the first end only (one joint per member, as the
 %       bar model); 'none': rigid. The connector (ts_fe_link) has the bar model's law (ts_fe_slip): friction
 %       stick-slip at the slip load, then hole bearing after the clearance; rotations stay rigid.
+%     - opt.endrot: 'rigid' (default) the bolted member end shares the rotations of its joint; 'pinned' it has its
+%       own rotations, held to the joint by a stiff torsional spring about the member axis and by opt.kr (default
+%       10 N m/rad, practically pinned) about the two bending axes; a number gives that kr (semi-rigid). With
+%       opt.slip = 'none' and a released end, the end is joined to its joint by a connector that never slips.
 %   Joints 1..m.nn keep the numbers of the bar model m (ts_build), so its load vectors map exactly (ts_fe_map);
 %   new joints (crossings, redundant ends) follow. A line-section model gives the FE model of its middle tower.
 %   opt.nel (6) elements per member (per piece between joints), opt.hk (P.mat.hk), opt.fy (P.mat.fy),
@@ -37,7 +41,7 @@ if nargin < 2, opt = struct(); end
 if isfield(m,'isline') && m.isline, m = m.tower; end
 P = m.P;  mat = P.mat;
 o = struct('nel',6,'ecc',true,'xbolt',true,'redundant',true,'redsec','L50x5','imp',1000,'impshape','bow', ...
-           'bowdir','load','impsign',1,'pimp',[],'phi',[],'hk',mat.hk,'fy',mat.fy,'spacing',1,'slip','both');
+           'bowdir','load','impsign',1,'pimp',[],'phi',[],'hk',mat.hk,'fy',mat.fy,'spacing',1,'slip','both','endrot','rigid','kr',10);
 f = fieldnames(opt);  for i = 1:numel(f), o.(f{i}) = opt.(f{i}); end
 nb = m.nb;  nj0 = m.nn;  X = m.X;  conn = m.conn;
 Xi = X(conn(:,1),:);  Xj = X(conn(:,2),:);
@@ -111,6 +115,9 @@ end
 % ---------------- bolted member ends: the member starts at its own joint E (at the joint J), joined to J by a
 % bolt-slip connector along the member (ts_fe_link), rotations shared
 cnJ = zeros(0,1);  cnE = cnJ;  cna = zeros(0,3);  cnm = cnJ;
+if isnumeric(o.endrot), o.kr = o.endrot;  o.endrot = 'pinned'; end
+release = ~strcmp(o.endrot, 'rigid');  noslip = strcmp(o.slip, 'none');
+if noslip && release, o.slip = 'both'; end
 if ~strcmp(o.slip, 'none')
     for k = 1:size(pc,1)
         e = pc(k,3);
@@ -129,6 +136,15 @@ if ~strcmp(o.slip, 'none')
 end
 cnx = struct('J',cnJ,'E',cnE,'a0',cna,'kt',10*max(m.kj(cnm), m.kbr(cnm)),'kj',m.kj(cnm),'Fy',m.Fy(cnm), ...
             'gap',m.gap(cnm),'kbr',m.kbr(cnm),'alpha',m.alpha,'nbw',m.nbw,'eps_s',m.eps_s,'sub',m.sub,'mem',cnm);
+rtie = [cnJ cnE];
+if release
+    rtie = zeros(0,2);  nc0 = numel(cnJ);
+    cnx.kr = o.kr*ones(nc0,1);  cnx.ktor = 1e9*ones(nc0,1);           % bending: kr; torsion: stiff
+    if noslip                                              % rigid joints: a connector that sticks at a high stiffness
+        cnx.kj = 1e10*ones(nc0,1);  cnx.kbr = cnx.kj;  cnx.Fy = 1e12*ones(nc0,1);  cnx.kt = 1e11*ones(nc0,1);
+        o.slip = 'none';
+    end
+end
 nja = size(Xa,1);
 npc = size(pc,1);  nr = size(red,1);  np = npc + nr;
 orig = [pc(:,3); zeros(nr,1)];  eo = max(orig, 1);
@@ -175,7 +191,7 @@ end
 bow = zeros(np,3);  A = [secs.A].';  Ip = [secs.Juu].' + [secs.Jvv].';  Jt = [secs.Jt].';
 D = struct('X', Xa, 'conn', cn, 'fib', {fibs}, 'a1', pA1, 'a2', pA2, 'E', mat.E, 'G', mat.E/2.6, 'fy', o.fy, ...
     'hk', o.hk, 'J', Jt, 'A', A, 'Ip', Ip, 'rho', mat.rho, 'cf', mat.cf, 'nel', o.nel, 'oi', poi, 'oj', poj, ...
-    'bow', bow, 'tiej', tiej, 'fix', fix, 'kspr', kspr, 'mj', mj, 'spacing', o.spacing, 'rtie', [cnJ cnE], 'cn', cnx);
+    'bow', bow, 'tiej', tiej, 'fix', fix, 'kspr', kspr, 'mj', mj, 'spacing', o.spacing, 'rtie', rtie, 'cn', cnx);
 fe = ts_fe_mesh(D);
 scale = NaN;  lamimp = NaN;  nflip = 0;
 if o.imp > 0 && strcmp(o.impshape,'bow')

@@ -1,0 +1,22 @@
+study tower, top deflection 100 mm: rigid 1.737, slip 1.638, loss 5.7%
+study tower, top deflection 200 mm: rigid 3.007, slip 2.906, loss 3.3%
+study tower, top deflection 300 mm: rigid 4.093, slip 3.944, loss 3.6%
+study tower, last step: rigid 4.523 at 339 mm, slip 4.171 at 320 mm, loss 7.8%
+case 51 piece 209 bar 105 L65x6: N 143.4 kN, max plastic strain 0.1364
+case 51 piece 210 bar 105 L65x6: N 147.2 kN, max plastic strain 0.2005
+case 51 piece 211 bar 106 L65x6: N -22.9 kN, max plastic strain 0.0117
+case 51 piece 212 bar 106 L65x6: N -26.7 kN, max plastic strain 0.0165
+case 51 piece 217 bar 109 L65x6: N -31.8 kN, max plastic strain 0.0283
+case 51 piece 218 bar 109 L65x6: N -36.5 kN, max plastic strain 0.0300
+case 51 piece 219 bar 110 L65x6: N 129.3 kN, max plastic strain 0.1365
+case 51 piece 220 bar 110 L65x6: N 130.4 kN, max plastic strain 0.1695
+case 52 piece 209 bar 105 L65x6: N 126.4 kN, max plastic strain 0.1182
+case 52 piece 210 bar 105 L65x6: N 130.3 kN, max plastic strain 0.1710
+case 52 piece 211 bar 106 L65x6: N -23.8 kN, max plastic strain 0.0123
+case 52 piece 212 bar 106 L65x6: N -28.0 kN, max plastic strain 0.0150
+case 52 piece 217 bar 109 L65x6: N -32.5 kN, max plastic strain 0.0276
+case 52 piece 218 bar 109 L65x6: N -37.6 kN, max plastic strain 0.0275
+case 52 piece 219 bar 110 L65x6: N 114.5 kN, max plastic strain 0.1187
+case 52 piece 220 bar 110 L65x6: N 117.3 kN, max plastic strain 0.1454
+case 54: peak 1.2711 at step 33 of 600, last 1.1393
+case 55: peak 1.1924 at step 45 of 68, last 1.1554

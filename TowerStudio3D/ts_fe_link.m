@@ -58,6 +58,21 @@ if isfield(fe,'cn') && ~isempty(fe.cn) && ~isempty(fe.cn.J)
         [r1, c1, v1] = trip(blk{b,1}, blk{b,2}, blk{b,4}*blk{b,3});
         rr = [rr; r1];  cc = [cc; c1];  vv = [vv; v1]; %#ok<AGROW>
     end
+    if isfield(c,'kr') && ~geo                             % released end rotations (opt.endrot): rotational springs
+        iwE = dof(E,4:6).';  Kth = zeros(3,3,nc);  mth = zeros(3,nc);
+        for k = 1:nc
+            Rr = S.R(:,:,E(k))*S.R(:,:,J(k)).';            % relative rotation, spatial
+            th = 0.5*[Rr(3,2)-Rr(2,3); Rr(1,3)-Rr(3,1); Rr(2,1)-Rr(1,2)];
+            ak = a(:,k);  Kk = c.kr(k)*(eye(3) - ak*ak.') + c.ktor(k)*(ak*ak.');
+            Kth(:,:,k) = Kk;  mth(:,k) = Kk*th;
+        end
+        f = f + acc(iwE, mth, n) - acc(iw, mth, n);
+        blk2 = {iwE, iwE, 1; iwE, iw, -1; iw, iwE, -1; iw, iw, 1};
+        for b = 1:4
+            [r1, c1, v1] = trip(blk2{b,1}, blk2{b,2}, blk2{b,3}*Kth);
+            rr = [rr; r1];  cc = [cc; c1];  vv = [vv; v1]; %#ok<AGROW>
+        end
+    end
 end
 if isfield(fe,'tr') && ~isempty(fe.tr) && ~isempty(fe.tr.n1)
     tr = fe.tr;  nt = numel(tr.n1);  n1 = tr.n1;  n2 = tr.n2;

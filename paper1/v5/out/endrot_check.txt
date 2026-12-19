@@ -1,0 +1,6 @@
+none rigid: top node z 33.0 ux 46.422 mm; mean ux of joints near 24 m 24.942 mm
+none 100000000: top node z 33.0 ux 46.524 mm; mean ux of joints near 24 m 24.987 mm
+none pinned: top node z 33.0 ux 57.058 mm; mean ux of joints near 24 m 32.790 mm
+both rigid: top node z 33.0 ux 49.085 mm; mean ux of joints near 24 m 26.632 mm
+both 100000000: top node z 33.0 ux 49.101 mm; mean ux of joints near 24 m 26.644 mm
+both pinned: top node z 33.0 ux 57.897 mm; mean ux of joints near 24 m 33.598 mm

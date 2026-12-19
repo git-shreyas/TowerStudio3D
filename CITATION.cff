@@ -10,15 +10,15 @@ authors:
     family-names: "Ananthayya"
   - given-names: "P K"
     family-names: "Umesha"
-version: "1.4.0"
-doi: "10.5281/zenodo.25405116"
+version: "1.5.0"
+doi: "10.5281/zenodo.25371715"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25371715"
     description: "Concept DOI: all versions of this software"
   - type: doi
     value: "10.5281/zenodo.25405116"
-    description: "Version 1.4.0, cited in the revised paper"
+    description: "Version 1.4.0"
   - type: doi
     value: "10.5281/zenodo.25396321"
     description: "Version 1.3.0"
@@ -31,7 +31,7 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25371716"
     description: "Version 1.0.0"
-date-released: "2026-12-18"
+date-released: "2026-12-19"
 repository-code: "https://github.com/git-shreyas/TowerStudio3D"
 license: MIT
 keywords:

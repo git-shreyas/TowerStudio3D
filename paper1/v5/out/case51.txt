@@ -1,0 +1,1 @@
+51|pinned brace ends, rigid|lam_u 4.523 (all 4.523)|first peak 4.523|confirmed 0 collapsed 0|step limit|loose 3|lam_cr 4.705|u_peak 339 mm|steps 600|1154.3 s|DOF 15510, 2640 el|gov piece 210 = bar 105 L65x6 grp 3, N 144.7 kN (N/Npl 0.548), bow 41.1 mm, ep 0.2005|next [110 110 105 109 109]|slipping connectors at peak 4|base Fx -370.161 vs 370.161 kN; Fz +152.079 vs -152.079 kN
