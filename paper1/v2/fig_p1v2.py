@@ -25,7 +25,7 @@ plt.rcParams.update({'font.family': 'serif', 'font.serif': ['DejaVu Serif'], 'fo
                      'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6, 'lines.linewidth': 1.2,
                      'axes.spines.top': False, 'axes.spines.right': False, 'pdf.fonttype': 42, 'savefig.dpi': 300})
 MM = 1 / 25.4
-W2, W1 = 190 * MM, 90 * MM
+W2, W1 = 140 * MM, 90 * MM   # page text width of the manuscript is 137 mm
 
 
 def load(ic):
@@ -81,6 +81,14 @@ def segs(S, U=None, scale=1.0, which=None):
     return np.array(out), np.array(idx)
 
 
+def proj(P, elev, azim):
+    """orthographic view of points P (..., 3) from elevation/azimuth in degrees (matplotlib convention), as 2D"""
+    e, a = np.radians(elev), np.radians(azim)
+    r = np.array([-np.sin(a), np.cos(a), 0.0]); u = np.array([-np.sin(e) * np.cos(a), -np.sin(e) * np.sin(a), np.cos(e)])
+    P = np.asarray(P, float)
+    return np.stack([P @ r, P @ u], axis=-1)
+
+
 # ------------------------------------------------------------------------------------------- Fig 1: model + joint law
 def fig_model():
     S = load(13) or load(1)
@@ -88,28 +96,32 @@ def fig_model():
         return
     grp = np.asarray(S.grp, int)
     orig = np.asarray(S.orig, int)
-    fig = plt.figure(figsize=(W2, 100 * MM))
+    fig = plt.figure(figsize=(W2, 104 * MM))
     gs = fig.add_gridspec(1, 3, width_ratios=[1.25, 1.0, 1.0])
-    ax = fig.add_subplot(gs[0, 0], projection='3d')
+    ax = fig.add_subplot(gs[0, 0])
+    EL, AZ = 12, -60
     sty = {1: (INK, 1.1, 'legs'), 2: (C1, 0.7, 'horizontals'), 3: (C2, 0.7, 'diagonals'), 4: (C3, 0.7, 'plan bracing'),
            5: (C4, 0.8, 'cross-arms')}
+    sg, _ = segs(S, which=lambda k: orig[k] == 0)
+    ax.add_collection(LineCollection(proj(sg, EL, AZ), colors=GREY, linewidths=0.35))
     for g, (c, lw, lab) in sty.items():
         sg, _ = segs(S, which=lambda k: grp[k] == g and orig[k] > 0)
         if len(sg):
-            ax.add_collection3d(Line3DCollection(sg, colors=c, linewidths=lw, label=lab))
-    sg, _ = segs(S, which=lambda k: orig[k] == 0)
-    ax.add_collection3d(Line3DCollection(sg, colors=GREY, linewidths=0.35, label='redundants'))
+            ax.add_collection(LineCollection(proj(sg, EL, AZ), colors=c, linewidths=lw))
     X = np.asarray(S.X0)
-    ax.set_xlim(-5, 5); ax.set_ylim(-5, 5); ax.set_zlim(0, 34)
-    ax.set_box_aspect((10, 10, 34), zoom=1.25); ax.view_init(elev=12, azim=-60)
-    ax.set_xticks([-4, 0, 4]); ax.set_yticks([-4, 0, 4]); ax.set_zticks([0, 10, 20, 30])
-    ax.set_xlabel('x (m)', labelpad=-8); ax.set_ylabel('y (m)', labelpad=-8); ax.set_zlabel('z (m)', labelpad=-6)
-    ax.tick_params(pad=-3)
+    Q = proj(X, EL, AZ); ax.set_xlim(Q[:, 0].min() - 1.8, Q[:, 0].max() + 0.3); ax.set_ylim(Q[:, 1].min() - 0.5, Q[:, 1].max() + 0.6)
+    ax.set_aspect('equal'); ax.set_axis_off()
+    xs = Q[:, 0].min() - 1.2                                         # height scale, projected at the tower axis
+    for z in (0, 10, 20, 30):
+        y = proj(np.array([0.0, 0.0, z]), EL, AZ)[1]
+        ax.plot([xs, xs + 0.3], [y, y], color=INK, lw=0.6); ax.text(xs - 0.2, y, '%d' % z, ha='right', va='center', fontsize=7)
+    ax.plot([xs, xs], [proj(np.zeros(3), EL, AZ)[1], proj(np.array([0, 0, 30.0]), EL, AZ)[1]], color=INK, lw=0.6)
+    ax.text(xs - 0.2, proj(np.array([0, 0, 33.0]), EL, AZ)[1], 'z (m)', ha='right', va='center', fontsize=7)
     from matplotlib.lines import Line2D
     hd = [Line2D([], [], color=c, lw=max(lw, 1.0)) for g, (c, lw, lab) in sty.items()] + [Line2D([], [], color=GREY, lw=1.0)]
-    ax.legend(hd, [lab for g, (c, lw, lab) in sty.items()] + ['redundants'], loc='upper left', bbox_to_anchor=(-0.18, 1.0),
-              frameon=False, handlelength=1.4)
-    panel_label(ax, '(a)', threed=True)
+    ax.legend(hd, [lab for g, (c, lw, lab) in sty.items()] + ['redundants'], loc='upper left', bbox_to_anchor=(0.0, 0.0),
+              frameon=False, handlelength=1.2, ncol=2, columnspacing=0.6, fontsize=6.5)
+    ax.set_title('(a) tower', loc='left')
     # (b) mesh detail: one face of panel 4 (12-16.5 m), elements within 0.12 m of the face plane, projected
     ax2 = fig.add_subplot(gs[0, 1])
     n1 = np.asarray(S.n1, int) - 1; n2 = np.asarray(S.n2, int) - 1
@@ -135,15 +147,14 @@ def fig_model():
         Jf = J[near[J]]
         ax2.plot(X[Jf, 0], X[Jf, 2], 's', ms=5, mfc='none', mec=C3, mew=0.8)
     ax2.set_aspect('equal'); ax2.set_xlabel('x (m)'); ax2.set_ylabel('z (m)')
-    ax2.set_title('panel 4, one face', loc='left')
+    ax2.set_title('(b) panel 4, one face', loc='left')
     ax2.plot([], [], '.', ms=4, color=C1, label='element nodes')
     ax2.plot([], [], 'o', ms=4, mfc='none', mec=C2, label='joints')
     ax2.plot([], [], 's', ms=4, mfc='none', mec=C3, label='bolted ends (connectors)')
-    ax2.legend(loc='upper center', bbox_to_anchor=(0.5, -0.14), frameon=False, ncol=1)
-    panel_label(ax2, '(b)')
+    ax2.legend(loc='upper center', bbox_to_anchor=(0.5, -0.2), frameon=False, ncol=1)
     # (c) joint law
     ax3 = fig.add_subplot(gs[0, 2])
-    E = sio.loadmat(os.path.join(HERE, 'out_extra', 'extra.mat'), squeeze_me=True, struct_as_record=False)
+    E = sio.loadmat([f for f in (os.path.join(HERE, 'out_extra', 'extra.mat'), os.path.join(HERE, '..', 'out_extra', 'extra.mat')) if os.path.exists(f)][0], squeeze_me=True, struct_as_record=False)
     JL = E['JL']
     ax3.plot(1e3 * np.asarray(JL.d), 1e-3 * np.asarray(JL.N), color=C1, lw=1.0)
     q = JL.q
@@ -153,9 +164,8 @@ def fig_model():
     ax3.text(1e3 * q.gap + 0.05, -36, 'bearing', color=GREY, fontsize=6.5)
     ax3.text(-1.55, 1e-3 * q.Fy + 1.5, r'$F_s$', color=GREY, fontsize=7)
     ax3.set_xlabel('slip $d$ (mm)'); ax3.set_ylabel('connector force $N$ (kN)')
-    ax3.set_title('bolt-group law (diagonal)', loc='left')
-    panel_label(ax3, '(c)')
-    fig.subplots_adjust(left=0.02, right=0.98, wspace=0.35, bottom=0.22, top=0.92)
+    ax3.set_title('(c) bolt-group law', loc='left')
+    fig.subplots_adjust(left=0.02, right=0.98, wspace=0.5, bottom=0.16, top=0.94)
     fig.savefig(os.path.join(FIG, 'fig_model.pdf')); fig.savefig(os.path.join(os.environ.get('PNGDIR', FIG), 'fig_model.png'), dpi=110)
     plt.close(fig)
 
@@ -177,28 +187,27 @@ def curve(ax, S, c, lab, ls='-', bar=False):
 def fig_paths():
     cs = {k: load(k) for k in (1, 13, 14, 12, 15)}
     cs[16] = loadbar(16); cs[26] = loadbar(26)
-    fig, axs = plt.subplots(1, 3, figsize=(W2, 62 * MM))
+    fig = plt.figure(figsize=(W2, 135 * MM)); gs = fig.add_gridspec(2, 2)
+    axs = [fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1]), fig.add_subplot(gs[1, :])]
     ax = axs[0]
     if cs[1] is not None: curve(ax, cs[1], C1, 'rigid joints')
     if cs[14] is not None: curve(ax, cs[14], C3, 'slip at one end')
     if cs[13] is not None: curve(ax, cs[13], C2, 'slip at both ends')
     if cs[26] is not None: curve(ax, cs[26], GREY, 'bar model, rigid', ls=':', bar=True)
     if cs[16] is not None: curve(ax, cs[16], INK, 'bar model, slip', ls='--', bar=True)
-    ax.set_xlabel('apex displacement along the wind (mm)'); ax.set_ylabel(r'load factor on the wind $\lambda$')
-    ax.set_title('LC2, wind normal to the line', loc='left')
+    ax.set_xlabel('apex displacement along the wind (mm)', fontsize=7.5); ax.set_ylabel(r'load factor on the wind $\lambda$')
+    ax.set_title('(a) LC2, wind normal to the line', loc='left')
     ax.set_xlim(0, 700); ax.set_ylim(0, 9)
     ax.legend(loc='lower right', frameon=False, fontsize=6.5)
-    panel_label(ax, '(a)')
     ax = axs[1]
     if cs[12] is not None: curve(ax, cs[12], C1, 'FE, rigid joints')
     if cs[15] is not None: curve(ax, cs[15], C2, 'FE, slip at both ends')
     ax.set_xlabel('top displacement along the load (mm)'); ax.set_ylabel(r'load factor $\lambda$')
-    ax.set_title('LC3, wind + broken conductor', loc='left')
+    ax.set_title('(b) LC3, wind + broken conductor', loc='left')
     ax.set_xlim(left=0); ax.set_ylim(0, 7)
     ax.plot([], [], 'o', color=INK, mfc='white', ms=5, label='check settled')
     ax.plot([], [], 'x', color=INK, ms=6, label='check ran away')
     ax.legend(loc='upper left', frameon=False)
-    panel_label(ax, '(b)')
     ax = axs[2]
     S = cs[15]
     if S is not None:
@@ -207,10 +216,9 @@ def fig_paths():
             ax.plot(t, du, color=c, lw=1.0, label=r'$\lambda$ = %.3f, %s' % (d.lam, str(d.outcome).split(':')[0]))
         ax.set_yscale('symlog', linthresh=10)
     ax.set_xlabel('time at constant load (s)'); ax.set_ylabel('displacement from the peak (mm)')
-    ax.set_title('dynamic checks, LC3 with slip', loc='left')
+    ax.set_title('(c) dynamic checks, LC3 with slip', loc='left')
     ax.legend(loc='upper left', frameon=False)
-    panel_label(ax, '(c)')
-    fig.tight_layout(w_pad=1.5)
+    fig.tight_layout(w_pad=2.0, h_pad=1.5)
     fig.savefig(os.path.join(FIG, 'fig_paths.pdf')); fig.savefig(os.path.join(os.environ.get('PNGDIR', FIG), 'fig_paths.png'), dpi=110)
     plt.close(fig)
 
@@ -218,9 +226,10 @@ def fig_paths():
 # ------------------------------------------------------------------------------------------- Fig 3: collapse shapes
 def fig_shapes():
     cases = [(1, 'rigid joints'), (14, 'slip at one end'), (13, 'slip at both ends')]
-    fig = plt.figure(figsize=(W2, 150 * MM))
+    fig = plt.figure(figsize=(W2, 170 * MM))
     vmax = 10.0
     cmap = plt.get_cmap('Blues')
+    GS = fig.add_gridspec(2, 3, height_ratios=[1.55, 1.0])
     for i, (ic, lab) in enumerate(cases):
         S = load(ic)
         if S is None:
@@ -232,33 +241,34 @@ def fig_shapes():
         gn = np.atleast_1d(np.asarray(S.memnodes[g], int)) - 1
         cg = X0[gn].mean(axis=0)
         for row, (sc, lim) in enumerate([(5.0, None), (10.0, 1.9)]):
-            ax = fig.add_subplot(2, 3, 1 + i + 3 * row, projection='3d')
+            ax = fig.add_subplot(GS[row, i])
+            EL, AZ = 8, -35
             if lim is None:
                 which = None
             else:
                 which = lambda kk: np.all(np.abs(X0[np.atleast_1d(np.asarray(S.memnodes[kk], int)) - 1] - cg) <= lim + 0.6, axis=1).any()
             sg, k = segs(S, U=S.Upeak, scale=sc, which=which)
             val = np.clip(bowr[k], 0, vmax) / vmax
-            ax.add_collection3d(Line3DCollection(sg, colors=[cmap(0.25 + 0.75 * v) for v in val], linewidths=0.35 + 1.4 * val))
+            ax.add_collection(LineCollection(proj(sg, EL, AZ), colors=[cmap(0.25 + 0.75 * v) for v in val], linewidths=0.35 + 1.4 * val))
             sg1, _ = segs(S, U=S.Upeak, scale=sc, which=lambda kk: kk == g)
-            ax.add_collection3d(Line3DCollection(sg1, colors=C2, linewidths=2.4))
+            ax.add_collection(LineCollection(proj(sg1, EL, AZ), colors=C2, linewidths=2.4))
             if lim is None:
-                ax.set_xlim(-4, 4); ax.set_ylim(-4, 4); ax.set_zlim(0, 34); ax.set_box_aspect((8, 8, 34), zoom=0.98)
-                ax.set_title('%s\n' % lab + r'$\lambda_u$ = %.3f, most deformed: %s' % (S.lam_u, S.secname[g].replace('x', r'$\times$')), fontsize=7.5)
-                panel_label(ax, '(%s)' % 'abc'[i], threed=True)
+                Q = proj(sg.reshape(-1, 3), EL, AZ)
+                ax.set_xlim(Q[:, 0].min() - 0.3, Q[:, 0].max() + 0.3); ax.set_ylim(Q[:, 1].min() - 0.3, Q[:, 1].max() + 0.3)
+                ax.set_title('(%s) %s\n' % ('abc'[i], lab) + r'$\lambda_u$ = %.3f' % S.lam_u + '\nmost deformed: %s' % ( S.secname[g].replace('x', r'$\times$'),),
+                             fontsize=7.5)
             else:
-                ax.set_xlim(cg[0] - lim, cg[0] + lim); ax.set_ylim(cg[1] - lim, cg[1] + lim); ax.set_zlim(cg[2] - lim, cg[2] + lim)
-                ax.set_box_aspect((1, 1, 1), zoom=1.15)
-                ax.set_title('close-up at %.1f m, displacements $\\times$10' % cg[2], fontsize=7)
-                panel_label(ax, '(%s)' % 'def'[i], threed=True)
-            ax.view_init(elev=8, azim=-35); ax.set_axis_off()
+                c2 = proj(cg, EL, AZ)
+                ax.set_xlim(c2[0] - lim, c2[0] + lim); ax.set_ylim(c2[1] - lim, c2[1] + lim)
+                ax.set_title('(%s) close-up at %.1f m\ndisplacements $\\times$10' % ('def'[i], cg[2]), fontsize=7.5)
+            ax.set_aspect('equal'); ax.set_axis_off()
     sm = plt.cm.ScalarMappable(cmap=matplotlib.colors.LinearSegmentedColormap.from_list('b', [cmap(0.25), cmap(1.0)]),
                                norm=plt.Normalize(0, vmax))
     cax = fig.add_axes([0.30, 0.07, 0.40, 0.016])
     cb = fig.colorbar(sm, cax=cax, orientation='horizontal')
-    cb.set_label('member bow added by the load at the peak (per mille of member length); orange: most deformed member; '
-                 'upper row displacements $\\times$5', fontsize=7)
-    fig.subplots_adjust(left=0.0, right=1.0, top=0.95, bottom=0.12, wspace=0.0, hspace=0.08)
+    cb.set_label('member bow added by the load at the peak (per mille of member length)\n'
+                 'orange: most deformed member; upper row displacements $\\times$5', fontsize=7)
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.89, bottom=0.11, wspace=0.08, hspace=0.2)
     fig.savefig(os.path.join(FIG, 'fig_shapes.pdf')); fig.savefig(os.path.join(os.environ.get('PNGDIR', FIG), 'fig_shapes.png'), dpi=110)
     plt.close(fig)
 
@@ -313,7 +323,8 @@ def fig_summary():
 
 # ------------------------------------------------------------------------------------------- Fig 5: joint parameters
 def fig_joint():
-    fig, axs = plt.subplots(1, 3, figsize=(W2, 60 * MM))
+    fig = plt.figure(figsize=(W2, 130 * MM)); gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.1])
+    axs = [fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1]), fig.add_subplot(gs[1, :])]
     rig = load(1)
     ax = axs[0]
     cl = [(20, 0.0), (21, 0.5), (13, 1.0), (22, 1.5)]
@@ -337,7 +348,7 @@ def fig_joint():
             ax.annotate(r'$\eta$ = %.2g' % e, (f, S.lam_u), textcoords='offset points', xytext=(-8, 7), fontsize=6.5)
     if rig is not None:
         ax.axhline(rig.lam_u, color=C1, lw=0.8, ls='--', label='rigid joints')
-    ax.set_xlabel('slip load of a bolt group $F_s$ (kN)'); ax.set_ylabel(r'$\lambda_u$'); ax.set_ylim(6.9, 8.0)
+    ax.set_xlabel('slip load of a bolt group $F_s$ (kN)'); ax.set_ylabel(r'$\lambda_u$'); ax.set_ylim(6.9, 8.0); ax.set_xlim(5, 45)
     panel_label(ax, '(b)')
     ax = axs[2]
     S = load(13)
@@ -358,9 +369,9 @@ def fig_joint():
                 ax.plot(sl[s], X[J[s], 2], 'o', ms=3, color=c, mfc='none', mew=0.8, label=lab)
         ax.axvline(1.0, color=GREY, lw=0.6, ls='--')
         ax.set_xlabel('slip at the collapse peak (mm)'); ax.set_ylabel('height of the joint (m)')
-        ax.legend(frameon=False, loc='lower center', bbox_to_anchor=(0.5, 1.0), ncol=2)
-    panel_label(ax, '(c)')
-    fig.tight_layout(w_pad=1.5)
+        ax.legend(frameon=False, loc='center', bbox_to_anchor=(0.45, 0.6), ncol=1)
+    panel_label(ax, '(c)', x=-0.07)
+    fig.tight_layout(w_pad=2.0, h_pad=1.5)
     fig.savefig(os.path.join(FIG, 'fig_joint.pdf')); fig.savefig(os.path.join(os.environ.get('PNGDIR', FIG), 'fig_joint.png'), dpi=110)
     plt.close(fig)
 

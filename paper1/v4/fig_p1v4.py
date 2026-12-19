@@ -19,7 +19,7 @@ plt.rcParams.update({'font.family': 'serif', 'font.serif': ['DejaVu Serif'], 'fo
                      'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6,
                      'axes.spines.top': False, 'axes.spines.right': False, 'pdf.fonttype': 42, 'savefig.dpi': 300,
                      'axes.grid': True, 'grid.color': '#e6e6e6', 'grid.linewidth': 0.5})
-MM = 1 / 25.4; W2 = 170 * MM
+MM = 1 / 25.4; W2 = 140 * MM   # page text width of the manuscript is 137 mm
 
 def tag(ax, s):
     ax.set_title(s, loc='left', fontweight='bold', x=-0.12)
@@ -36,7 +36,7 @@ for c in range(7):
     P = load('op_t1_c%d_both.mat' % c); paths[c] = (P, path(P, 8.0, 0.02))
 
 # Figure 1: operator against FE, forces per unit load factor against free travel
-fig, axs = plt.subplots(1, 2, figsize=(W2, 58 * MM))
+fig, axs = plt.subplots(1, 2, figsize=(W2, 68 * MM))
 d0 = np.arange(7) / 2
 Nd, nw = [], []
 for c in range(7):
@@ -53,7 +53,7 @@ axs[0].legend(frameon=False, loc='upper right'); tag(axs[0], '(a)'); tag(axs[1],
 fig.tight_layout(); fig.savefig('fig_operator.pdf'); plt.close(fig)
 
 # Figure 2: leg wind force along the load path
-fig, ax = plt.subplots(figsize=(W2 * 0.62, 62 * MM))
+fig, ax = plt.subplots(figsize=(W2, 72 * MM))
 ends = []
 for col, c in zip(RAMP, [0, 1, 2, 3, 6]):
     P, out = paths[c]
@@ -106,7 +106,7 @@ loo, opo = [], []
 for i, d in enumerate(data):
     msk = np.ones(len(data), bool); msk[i] = False; c0 = y[msk].mean()
     P_, out_, ic_ = cache[d[4]]; loo.append(lam_at(out_, d[6] * 1e3 * c0)); opo.append(lam_at(out_, d[6] * 1e3))
-fig, axs = plt.subplots(1, 2, figsize=(W2, 62 * MM))
+fig, axs = plt.subplots(1, 2, figsize=(W2, 72 * MM))
 zz = np.linspace(0, 1.1, 100)
 cc = y.mean(); cl = np.sum(X[:, 0] * (1 - y)) / np.sum(X[:, 0] ** 2)
 axs[0].axhline(cc, color=C1, lw=1.4, label='constant (best left out)')
@@ -128,12 +128,12 @@ axs[1].plot([lo, hi], [lo, hi], color=GREY, lw=0.8, ls='--')
 axs[1].plot(fe, opo, 'o', ms=6, mfc='white', mec=C4, mew=1.4, label='operator, rigid leg resistance (mean error 2.1%)')
 axs[1].plot(fe, loo, 'o', ms=6, color=C1, mec='white', mew=0.8, label='operator, constant correction left out (0.74%)')
 axs[1].set_xlim(lo, hi); axs[1].set_ylim(lo, hi); axs[1].set_aspect('equal')
-axs[1].set_xlabel(r'Finite-element $\lambda_u$'); axs[1].set_ylabel(r'Predicted $\lambda_u$'); axs[1].legend(frameon=False, loc='upper left', fontsize=6.3)
+axs[1].set_xlabel(r'Finite-element $\lambda_u$'); axs[1].set_ylabel(r'Predicted $\lambda_u$'); axs[1].legend(frameon=False, loc='upper left', fontsize=6.3); axs[1].set_ylim(top=8.2)
 tag(axs[0], '(a)'); tag(axs[1], '(b)')
 fig.tight_layout(); fig.savefig('fig_closure.pdf'); plt.close(fig)
 
 # Figure 4: sized tower, governing members along the load path
-fig, axs = plt.subplots(1, 2, figsize=(W2, 62 * MM))
+fig, axs = plt.subplots(1, 2, figsize=(W2, 72 * MM))
 Bm = loadmat('bars_t2_c2_both.mat'); NB0r, NBgr = Bm['NB0'].ravel(), Bm['NBg'].ravel()
 lr = np.linspace(0, 2.8, 50)
 sty = {'rigid': (GREY, '--', 'connectors sticking'), 'both': (C1, '-', 'slip at both ends'), 'one': (C2, '-', 'slip at one end')}
@@ -164,7 +164,7 @@ import re
 lu = np.sort(np.load('scatter_400.npy')); p = (np.arange(len(lu)) + 0.5) / len(lu)
 st = open('scatter.txt').read()
 u_ref = float(re.search(r'reference .*?lam_u ([\d.]+)', st).group(1)); u_mean = float(re.search(r'sample means .*?lam_u ([\d.]+)', st).group(1))
-fig, ax = plt.subplots(figsize=(W2 * 0.62, 60 * MM))
+fig, ax = plt.subplots(figsize=(W2, 70 * MM))
 ax.step(lu, p, where='mid', color=C1, lw=1.4)
 for x, lab, c in [(u_mean, 'uniform joints at the sample means', GREY), (u_ref, r'uniform joints, $\delta_0$ = 1 mm, $\eta$ = 0.25', C2)]:
     ax.axvline(x, color=c, lw=0.9, ls='--'); ax.text(x - 0.003, 0.5, lab, rotation=90, ha='right', va='center', fontsize=6.5, color=INK)
